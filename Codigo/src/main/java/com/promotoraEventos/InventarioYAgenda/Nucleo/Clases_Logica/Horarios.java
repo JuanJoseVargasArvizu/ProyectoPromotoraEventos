@@ -8,6 +8,17 @@ public class Horarios {
     private LocalDateTime m_montaje;
     private LocalDateTime m_desmontaje;
 
+    public Horarios(){
+    }
+
+    public Horarios(LocalDateTime m_inicioEvento, LocalDateTime m_finalEvento, LocalDateTime m_montaje,
+            LocalDateTime m_desmontaje) {
+        this.m_inicioEvento = m_inicioEvento;
+        this.m_finalEvento = m_finalEvento;
+        this.m_montaje = m_montaje;
+        this.m_desmontaje = m_desmontaje;
+    }
+
     public LocalDateTime getInicioEvento() {
         return m_inicioEvento;
     }

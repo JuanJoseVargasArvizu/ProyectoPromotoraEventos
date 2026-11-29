@@ -2,8 +2,10 @@ package com.promotoraEventos.InventarioYAgenda.Entidades;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity 
+@Table(name = "USUARIO")
 public class UsuarioEntidad {
     
     @Id

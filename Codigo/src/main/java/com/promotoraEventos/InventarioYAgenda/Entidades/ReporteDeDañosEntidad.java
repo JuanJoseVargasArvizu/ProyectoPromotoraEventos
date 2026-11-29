@@ -9,8 +9,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity 
+@Table(name = "REPORTE_DAÑOS")
 @IdClass(ID_ReporteDeDaños.class)
 public class ReporteDeDañosEntidad {
     
@@ -20,7 +22,7 @@ public class ReporteDeDañosEntidad {
     @Id 
     @ManyToOne 
     @JoinColumn(name = "folio") 
-    private BienDeAlquilerEntidad bienDeAlquiler;
+    private BienDeAlquilerEntidad folio;
     
     private LocalDate fecha;
     private String descripcion;
@@ -38,11 +40,11 @@ public class ReporteDeDañosEntidad {
     }
 
     public BienDeAlquilerEntidad getBienDeAlquiler() {
-        return bienDeAlquiler;
+        return folio;
     }
 
     public void setBienDeAlquiler(BienDeAlquilerEntidad bienDeAlquiler) {
-        this.bienDeAlquiler = bienDeAlquiler;
+        this.folio = bienDeAlquiler;
     }
 
     public LocalDate getFecha() {

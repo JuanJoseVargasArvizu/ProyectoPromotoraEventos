@@ -9,6 +9,13 @@ public class RegistroServicioDeRenta {
     private ArrayList<String> m_foliosBienes;
     private Horarios m_horarios;
     private Tarifas m_tarifas;
+    private int m_estado;
+
+    
+
+    public RegistroServicioDeRenta() {
+        this.m_foliosBienes = new ArrayList<String>();
+    }
 
     public int getId() {
         return m_id;
@@ -45,6 +52,12 @@ public class RegistroServicioDeRenta {
     }
     public void setTarifas(Tarifas m_tarifas) {
         this.m_tarifas = m_tarifas;
+    }
+    public int getEstado() {
+        return m_estado;
+    }
+    public void setEstado(int m_estado) {
+        this.m_estado = m_estado;
     }
 
     

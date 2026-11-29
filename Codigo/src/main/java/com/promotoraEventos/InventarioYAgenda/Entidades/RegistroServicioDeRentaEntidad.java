@@ -8,8 +8,11 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
 @Entity 
+@Table(name = "REGISTRO_SERVICIO")
 public class RegistroServicioDeRentaEntidad {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,6 +28,7 @@ public class RegistroServicioDeRentaEntidad {
     private LocalDateTime montaje;
     private LocalDateTime desmontaje;
     private Double tarifaOperativa;
+    private Integer estado;
 
     public RegistroServicioDeRentaEntidad(){
     }
@@ -97,6 +101,18 @@ public class RegistroServicioDeRentaEntidad {
 
     public void setFinalEvento(LocalDateTime finalEvento) {
         this.finalEvento = finalEvento;
+    }
+
+
+
+    public Integer getEstado() {
+        return estado;
+    }
+
+
+
+    public void setEstado(Integer estado) {
+        this.estado = estado;
     }
 
     

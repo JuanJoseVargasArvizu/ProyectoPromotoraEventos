@@ -5,39 +5,42 @@ import com.promotoraEventos.InventarioYAgenda.Entidades.AtributosCompuestos.ID_B
 import jakarta.persistence.Entity;
 import jakarta.persistence.IdClass;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import jakarta.persistence.Id;
 
 @Entity 
+@Table(name = "BIENES_PRESTADOS")
 @IdClass(ID_BienesPrestados_ServicioDeRenta.class)
 public class BienesPrestados_ServicioDeRenta{
-    @Id
-    @ManyToMany
-    @JoinColumn(name="id")
-    private RegistroServicioDeRentaEntidad idRegistro;
     
     @Id
-    @ManyToMany 
+    @ManyToOne 
+    @JoinColumn(name="id")
+    private RegistroServicioDeRentaEntidad id;
+    
+    @Id
+    @ManyToOne 
     @JoinColumn(name = "folio")
-    private BienDeAlquilerEntidad bienDeAlquiler;
+    private BienDeAlquilerEntidad folio;
 
 
     public BienesPrestados_ServicioDeRenta(){}
 
     public RegistroServicioDeRentaEntidad getIdRegistro() {
-        return idRegistro;
+        return id;
     }
 
     public void setIdRegistro(RegistroServicioDeRentaEntidad idRegistro) {
-        this.idRegistro = idRegistro;
+        this.id = idRegistro;
     }
 
     public BienDeAlquilerEntidad getBienDeAlquiler() {
-        return bienDeAlquiler;
+        return folio;
     }
 
     public void setBienDeAlquiler(BienDeAlquilerEntidad bienDeAlquiler) {
-        this.bienDeAlquiler = bienDeAlquiler;
+        this.folio = bienDeAlquiler;
     }
 
     

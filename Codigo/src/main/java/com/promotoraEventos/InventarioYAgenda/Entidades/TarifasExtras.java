@@ -9,14 +9,16 @@ import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 
 @Entity
+@Table(name = "TARIFAS_EXTRAS")
 @IdClass(ID_TarifasExtras.class) 
 public class TarifasExtras implements Serializable{
     @Id 
     @ManyToOne 
     @JoinColumn(name="id") 
-    private RegistroServicioDeRentaEntidad registroServicioDeRentaEntidad;
+    private RegistroServicioDeRentaEntidad id;
 
     @Id 
     private Integer discriminante;
@@ -26,11 +28,11 @@ public class TarifasExtras implements Serializable{
     public TarifasExtras(){}
 
     public RegistroServicioDeRentaEntidad getRegistroServicioDeRentaEntidad() {
-        return registroServicioDeRentaEntidad;
+        return id;
     }
 
     public void setRegistroServicioDeRentaEntidad(RegistroServicioDeRentaEntidad registroServicioDeRentaEntidad) {
-        this.registroServicioDeRentaEntidad = registroServicioDeRentaEntidad;
+        this.id= registroServicioDeRentaEntidad;
     }
 
     public Integer getDiscriminante() {

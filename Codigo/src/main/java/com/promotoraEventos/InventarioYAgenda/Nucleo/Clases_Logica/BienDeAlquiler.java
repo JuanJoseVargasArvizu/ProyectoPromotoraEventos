@@ -1,6 +1,12 @@
 package com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica;
 
 public class BienDeAlquiler {
+
+    // CONSIDERAR USAR UN ENUM PARA EL ESTADO
+    // DE MOMENTO 1: Disponible
+    // 2: Ocupado
+    // 3: Dañado
+
     private String m_folio;
     private String m_modelo;
     private int m_clasificacion;
