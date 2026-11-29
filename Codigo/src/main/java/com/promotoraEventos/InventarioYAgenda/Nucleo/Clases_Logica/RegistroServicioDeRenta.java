@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class RegistroServicioDeRenta {
     private int m_id;
-    private String m_nombreCliente;
+    private int m_idCliente;
     private String m_nombreEvento;
     private ArrayList<String> m_foliosBienes;
     private Horarios m_horarios;
@@ -12,6 +12,17 @@ public class RegistroServicioDeRenta {
     private int m_estado;
 
     
+
+    public RegistroServicioDeRenta(int m_id, int m_idCliente, String m_nombreEvento,
+            ArrayList<String> m_foliosBienes, Horarios m_horarios, Tarifas m_tarifas, int m_estado) {
+        this.m_id = m_id;
+        this.m_idCliente = m_idCliente;
+        this.m_nombreEvento = m_nombreEvento;
+        this.m_foliosBienes = m_foliosBienes;
+        this.m_horarios = m_horarios;
+        this.m_tarifas = m_tarifas;
+        this.m_estado = m_estado;
+    }
 
     public RegistroServicioDeRenta() {
         this.m_foliosBienes = new ArrayList<String>();
@@ -23,11 +34,16 @@ public class RegistroServicioDeRenta {
     public void setId(int m_id) {
         this.m_id = m_id;
     }
-    public String getNombreCliente() {
-        return m_nombreCliente;
+    public int getIdCliente() {
+        return m_idCliente;
     }
-    public void setNombreCliente(String m_nombreCliente) {
-        this.m_nombreCliente = m_nombreCliente;
+
+    public void setIdCliente(int m_idCliente){
+        this.m_idCliente = m_idCliente;
+    }
+
+    public void setNombreCliente(int m_id) {
+        this.m_id = m_id;
     }
     public String getNombreEvento() {
         return m_nombreEvento;

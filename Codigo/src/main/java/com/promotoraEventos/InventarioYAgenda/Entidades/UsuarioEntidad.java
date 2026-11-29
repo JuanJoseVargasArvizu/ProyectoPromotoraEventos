@@ -17,6 +17,16 @@ public class UsuarioEntidad {
 
     }
 
+    
+
+    public UsuarioEntidad(String nombre, String contraseña, String rol) {
+        this.nombre = nombre;
+        this.contraseña = contraseña;
+        this.rol = rol;
+    }
+
+
+
     public String getNombre() {
         return nombre;
     }

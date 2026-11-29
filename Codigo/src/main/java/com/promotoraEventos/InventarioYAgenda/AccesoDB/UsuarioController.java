@@ -8,14 +8,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.promotoraEventos.InventarioYAgenda.Entidades.UsuarioEntidad;
-import com.promotoraEventos.InventarioYAgenda.Repository.UsuarioRepository;
+import com.promotoraEventos.InventarioYAgenda.JPA_Repository.Usuario_JPA_Repository;
 
 
 @Controller 
 @RequestMapping(path="/usuario")
 public class UsuarioController {
     @Autowired 
-    private UsuarioRepository usuarioRepository;
+    private Usuario_JPA_Repository usuarioRepository;
 
     @PostMapping(path="/agregar")
     public @ResponseBody boolean AgregarUsuario(@RequestParam String nombre,

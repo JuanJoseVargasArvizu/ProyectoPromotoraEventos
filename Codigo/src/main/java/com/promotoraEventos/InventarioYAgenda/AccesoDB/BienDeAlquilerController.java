@@ -9,14 +9,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.promotoraEventos.InventarioYAgenda.Entidades.BienDeAlquilerEntidad;
-import com.promotoraEventos.InventarioYAgenda.Repository.BienDeAlquilerRepository;
+import com.promotoraEventos.InventarioYAgenda.JPA_Repository.BienDeAlquiler_JPA_Repository;
 
 @Controller
 @RequestMapping(path = "/bienDeAlquiler") 
 public class BienDeAlquilerController  {
     
     @Autowired
-    private BienDeAlquilerRepository bienDeAlquilerRepository;
+    private BienDeAlquiler_JPA_Repository bienDeAlquilerRepository;
 
     @PostMapping(path="/agregar")
     public @ResponseBody boolean AgregarBienDeAlquiler(@RequestParam String folio,

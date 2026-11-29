@@ -13,18 +13,18 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.promotoraEventos.InventarioYAgenda.Entidades.BienDeAlquilerEntidad;
 import com.promotoraEventos.InventarioYAgenda.Entidades.ReporteDeDañosEntidad;
 import com.promotoraEventos.InventarioYAgenda.Entidades.AtributosCompuestos.ID_ReporteDeDaños;
-import com.promotoraEventos.InventarioYAgenda.Repository.BienDeAlquilerRepository;
-import com.promotoraEventos.InventarioYAgenda.Repository.ReporteDeDañosRepository;
+import com.promotoraEventos.InventarioYAgenda.JPA_Repository.BienDeAlquiler_JPA_Repository;
+import com.promotoraEventos.InventarioYAgenda.JPA_Repository.ReporteDeDaños_JPA_Repository;
 
 @Controller 
 @RequestMapping(name = "/reporteDeDaños")
 public class ReporteDeDañosController {
     
     @Autowired
-    ReporteDeDañosRepository reporteDeDañosRepository;
+    ReporteDeDaños_JPA_Repository reporteDeDañosRepository;
 
     @Autowired 
-    BienDeAlquilerRepository bienDeAlquilerRepository;
+    BienDeAlquiler_JPA_Repository bienDeAlquilerRepository;
 
      @PostMapping(path="/agregar")
     public @ResponseBody boolean AgregarReporte(

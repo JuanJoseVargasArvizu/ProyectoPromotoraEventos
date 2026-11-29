@@ -1,5 +1,10 @@
 package com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica;
 
+
+// DE MOMENTO EL TIPO ES 1 = INFORMAL
+// 2 = EMPRESA PRIVADA
+// 3 = FISCAL
+
 public class Cliente {
     private int m_id;
     private String m_nombre;
@@ -7,7 +12,8 @@ public class Cliente {
     private double m_descuentoEnDecimales;
     private int m_tipo;
 
-    public Cliente(String nombre, String contacto, double descuentoEnDecimales, int tipo){
+    public Cliente(int id, String nombre, String contacto, double descuentoEnDecimales, int tipo){
+        this.m_id = id;
         this.m_nombre = nombre;
         this.m_contacto = contacto;
         this.m_descuentoEnDecimales = descuentoEnDecimales;
@@ -15,7 +21,16 @@ public class Cliente {
     }
 
     public Cliente(){
+        this.m_id = 0;
+        this.m_nombre = "SIN_NOMBRE";
+        this.m_contacto = "SIN_CONTACTO";
+        this.m_descuentoEnDecimales = 0;
+        this.m_tipo = 1;
+    }
 
+
+    public void setTipo(int m_tipo) {
+        this.m_tipo = m_tipo;
     }
 
     public String getNombre() {

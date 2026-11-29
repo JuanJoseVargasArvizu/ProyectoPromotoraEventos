@@ -27,6 +27,16 @@ public class TarifasExtras implements Serializable{
 
     public TarifasExtras(){}
 
+    
+
+    public TarifasExtras(RegistroServicioDeRentaEntidad id, Integer discriminante, Double tarifa) {
+        this.id = id;
+        this.discriminante = discriminante;
+        this.tarifa = tarifa;
+    }
+
+
+
     public RegistroServicioDeRentaEntidad getRegistroServicioDeRentaEntidad() {
         return id;
     }

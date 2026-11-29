@@ -31,6 +31,19 @@ public class ReporteDeDañosEntidad {
     public ReporteDeDañosEntidad() {
     }
 
+    
+
+    public ReporteDeDañosEntidad(Integer id, BienDeAlquilerEntidad folio, LocalDate fecha, String descripcion,
+            String evento) {
+        this.id = id;
+        this.folio = folio;
+        this.fecha = fecha;
+        this.descripcion = descripcion;
+        this.evento = evento;
+    }
+
+
+
     public Integer getId() {
         return id;
     }

@@ -9,6 +9,21 @@ public class ReporteDeDaños {
     private String m_descripcion;
     private String m_nombreEvento;
 
+    
+
+    public ReporteDeDaños(LocalDate m_fecha, String m_folioBienDañado, String m_descripcion,
+            String m_nombreEvento) {
+        this.m_fecha = m_fecha;
+        this.m_folioBienDañado = m_folioBienDañado;
+        this.m_descripcion = m_descripcion;
+        this.m_nombreEvento = m_nombreEvento;
+    }
+
+    public ReporteDeDaños() {
+        this.m_descripcion = "SIN_DESCRIPCION";
+        this.m_nombreEvento = "SIN_NOMBRE";
+    }
+
     public int getId() {
         return m_id;
     }

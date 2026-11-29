@@ -6,6 +6,18 @@ public class Tarifas {
     private ArrayList<Double> m_tarifasExtras;
     private double m_tarifaOperativa;
 
+    
+
+    public Tarifas(ArrayList<Double> m_tarifasExtras, double m_tarifaOperativa) {
+        this.m_tarifasExtras = m_tarifasExtras;
+        this.m_tarifaOperativa = m_tarifaOperativa;
+    }
+
+    public Tarifas() {
+        this.m_tarifasExtras = new ArrayList<Double>();
+        this.m_tarifaOperativa = 0;
+    }
+
     public ArrayList<Double> getTarifasExtras() {
         return m_tarifasExtras;
     }

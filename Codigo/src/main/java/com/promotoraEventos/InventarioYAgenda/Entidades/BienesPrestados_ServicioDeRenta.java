@@ -24,6 +24,12 @@ public class BienesPrestados_ServicioDeRenta{
     @JoinColumn(name = "folio")
     private BienDeAlquilerEntidad folio;
 
+    
+
+    public BienesPrestados_ServicioDeRenta(RegistroServicioDeRentaEntidad id, BienDeAlquilerEntidad folio) {
+        this.id = id;
+        this.folio = folio;
+    }
 
     public BienesPrestados_ServicioDeRenta(){}
 

@@ -1,35 +1,109 @@
 package com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
-public class GestorServiciosDeRenta {
-
-    public RegistroServicioDeRenta RegistrarNuevoServicioDeRenta(String cliente, String evento, LocalDateTime inicioEvento, LocalDateTime finalEvento,
-        /* */                                                    LocalDateTime horaMontaje, LocalDateTime horaDesmontaje){
-        RegistroServicioDeRenta nuevoRegistro = new RegistroServicioDeRenta();
-
-        Horarios horarios = new Horarios(inicioEvento,finalEvento,horaMontaje,horaDesmontaje);
-
-        nuevoRegistro.setHorarios(horarios);
-        nuevoRegistro.setNombreCliente(cliente);
-        nuevoRegistro.setNombreEvento(evento);
+import com.promotoraEventos.InventarioYAgenda.Nucleo.Repository.RegistroServicioDeRenta_Repository;
 
 
-        return nuevoRegistro;
+public class GestorServiciosDeRenta{
+
+    private RegistroServicioDeRenta_Repository registroServicioDeRenta_Repository;
+
+    public GestorServiciosDeRenta(RegistroServicioDeRenta_Repository registroServicioDeRentaRepository) {
+        this.registroServicioDeRenta_Repository = registroServicioDeRentaRepository;
     }
 
-    public RegistroServicioDeRenta AgregarBienPrestado(RegistroServicioDeRenta registro, String folio){
+
+
+
+
+    public ArrayList<RegistroServicioDeRenta> ObtenerTodos(){
+        return registroServicioDeRenta_Repository.ObtenerTodos();
+    }
+
+
+    public RegistroServicioDeRenta ObtenerPorId(int id){
+        return registroServicioDeRenta_Repository.ObtenerPorId(id);
+    }
+
+    public void RegistrarNuevoServicioDeRenta(int idCliente, String evento, LocalDateTime inicio, LocalDateTime finalEvento,
+        /* */                                                    LocalDateTime montaje, LocalDateTime desmontaje){
+        RegistroServicioDeRenta nuevoRegistro = new RegistroServicioDeRenta();
+
+        nuevoRegistro.setIdCliente(idCliente);
+        nuevoRegistro.setNombreEvento(evento);
         
+        registroServicioDeRenta_Repository.GuardarRegistroServicioDeRenta(nuevoRegistro);
+        
+     
+    }
+
+    public void EliminarRegistroServicioDeRenta(int id){
+
+        if (registroServicioDeRenta_Repository.ExistePorId(id)) {
+
+            RegistroServicioDeRenta registro = registroServicioDeRenta_Repository.ObtenerPorId(id);
+
+            registroServicioDeRenta_Repository.EliminarRegistroServicioDeRenta(registro);
+        }
+
+    }
+
+
+    public void AgregarBienPrestado(int id, String folio){
+        
+        if (!registroServicioDeRenta_Repository.ExistePorId(id)) {
+            throw new IllegalArgumentException("No existe el registro");
+        }
+
+        RegistroServicioDeRenta registro = registroServicioDeRenta_Repository.ObtenerPorId(id);
+
+
+        if ( !(registro.getEstado() == 0) ) {
+            throw new  IllegalArgumentException("Registro ya no esta en proceso de cotizacion");
+        }
+
         if(registro.getFoliosBienes().contains(folio)){
             throw new IllegalArgumentException("Bien de alquiler ya prestado a este registro");
         }
 
         registro.getFoliosBienes().add(folio);
-        return  registro;
+        registroServicioDeRenta_Repository.GuardarRegistroServicioDeRenta(registro);
 
     }
 
-    public RegistroServicioDeRenta ConfirmarServicioEnCotizacion(RegistroServicioDeRenta registro){
+    public void EliminarBienPrestado(int id, String folio){
+        
+        if (!registroServicioDeRenta_Repository.ExistePorId(id)) {
+            throw new IllegalArgumentException("No existe el registro");
+        }
+
+        RegistroServicioDeRenta registro = registroServicioDeRenta_Repository.ObtenerPorId(id);
+
+        if ( !(registro.getEstado() == 0) ) {
+            throw new  IllegalArgumentException("Registro ya no esta en proceso de cotizacion");
+        }
+
+        if( !(registro.getFoliosBienes().contains(folio)) ){
+            throw new IllegalArgumentException("Bien de alquiler no estaba siendo prestado");
+        }
+
+        registro.getFoliosBienes().remove(folio);
+
+        registroServicioDeRenta_Repository.GuardarRegistroServicioDeRenta(registro);
+        
+
+    }
+
+
+    public void ConfirmarServicioEnCotizacion(int id){
+
+         if (!registroServicioDeRenta_Repository.ExistePorId(id)) {
+            throw new IllegalArgumentException("No existe el registro");
+        }
+
+        RegistroServicioDeRenta registro = registroServicioDeRenta_Repository.ObtenerPorId(id);
         
         if (!(registro.getEstado() == 0)) {
             throw new IllegalArgumentException("Registro no en estado de cotizacion");
@@ -37,28 +111,56 @@ public class GestorServiciosDeRenta {
 
         registro.setEstado(1);
 
-        return registro;
+        registroServicioDeRenta_Repository.GuardarRegistroServicioDeRenta(registro);
     }
 
-    public RegistroServicioDeRenta FinalizarRegistroConfirmado(RegistroServicioDeRenta registro){
+    public void FinalizarRegistroConfirmado(int id){
         
+        if (!registroServicioDeRenta_Repository.ExistePorId(id)) {
+            throw new IllegalArgumentException("No existe el registro");
+        }
+
+        RegistroServicioDeRenta registro = registroServicioDeRenta_Repository.ObtenerPorId(id);
+
         if ( !(registro.getEstado() == 2) ) {
             throw new IllegalArgumentException("Registro no en estado confirmado");            
         }
         
-        return registro;
+        registroServicioDeRenta_Repository.GuardarRegistroServicioDeRenta(registro);
     }
 
-    public void ActualizarDatosRegistro(RegistroServicioDeRenta registro, String cliente, String evento, ArrayList<String> folios, Horarios horarios, Tarifas tarifas){
+    public void ActualizarClienteYEvento(int id, int idCliente, String evento){
 
-        if (registro.getEstado() == 2){
+        if (!registroServicioDeRenta_Repository.ExistePorId(id)) {
+            throw new IllegalArgumentException("No existe el registro");
+        }
+
+        RegistroServicioDeRenta registro = registroServicioDeRenta_Repository.ObtenerPorId(id);
+
+        if ( !(registro.getEstado() == 0) ){
             throw new IllegalArgumentException("Registro ya finalizado");
         }
 
-        registro.setFoliosBienes(folios);
-        registro.setHorarios(horarios);
-        registro.setNombreCliente(cliente);
+        registro.setIdCliente(idCliente);
         registro.setNombreEvento(evento);
+
+        registroServicioDeRenta_Repository.GuardarRegistroServicioDeRenta(registro);
+
+    }
+
+    public void ActualizarHorarios(int id, LocalDateTime inicio, 
+        /**/                                            LocalDateTime fin, LocalDateTime montaje, LocalDateTime desmontaje){
+
+        if (!registroServicioDeRenta_Repository.ExistePorId(id)) {
+            throw new IllegalArgumentException("No existe el registro");
+        }
+
+        RegistroServicioDeRenta registro = registroServicioDeRenta_Repository.ObtenerPorId(id);
+            
+        Horarios horariosNuevos = new Horarios(inicio, fin, montaje, desmontaje);
+        registro.setHorarios(horariosNuevos);
+        
+        registroServicioDeRenta_Repository.GuardarRegistroServicioDeRenta(registro);
 
     }
 

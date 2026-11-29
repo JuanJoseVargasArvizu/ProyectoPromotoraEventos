@@ -1,5 +1,7 @@
 package com.promotoraEventos.InventarioYAgenda.Nucleo.AplicacionCasosDeUso;
 
+import java.util.ArrayList;
+
 import com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica.Cliente;
 import com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica.GestorClientes;
 
@@ -9,14 +11,25 @@ public class ClienteService{
 
     
 
-    public Cliente CrearNuevoCliente(String nombre, String contacto, double descuentoEnDecimales, int clasificacion){
-        Cliente nuevoCliente = gestorClientes.RegistrarNuevoCliente(nombre, contacto, descuentoEnDecimales, clasificacion);
-        return nuevoCliente;
+    public void CrearNuevoCliente(String nombre, String contacto, double descuentoEnDecimales, int clasificacion){
+        gestorClientes.RegistrarNuevoCliente(nombre, contacto, descuentoEnDecimales, clasificacion);
+        
     }
 
-    public Cliente ActualizarCliente(Cliente clienteActualizandose, String nombre, String contacto, double descuentoEnDecimales){
+    public void ActualizarCliente(int clienteActualizandose, String nombre, String contacto, double descuentoEnDecimales){
         gestorClientes.ActualizarDatosCliente(clienteActualizandose, nombre, contacto, descuentoEnDecimales);
-        return clienteActualizandose;
+    }
+
+    public void EliminarClientePorId(int clienteEliminandose){
+        gestorClientes.EliminarCliente(clienteEliminandose);
+    }
+
+    public ArrayList<Cliente> ObtenerTodos(){
+        return gestorClientes.ObtenerTodos();
+    }
+
+    public Cliente ObtenerClientePorId(int id){
+        return gestorClientes.ObtenerClientePorId(id);
     }
 
 }

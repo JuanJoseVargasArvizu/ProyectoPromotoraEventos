@@ -18,6 +18,19 @@ public class BienDeAlquilerEntidad {
     public BienDeAlquilerEntidad() {
     }
 
+    
+
+    public BienDeAlquilerEntidad(String folio, String modelo, Integer clasificacion, Double precioRentaPorDia,
+            Integer estado) {
+        this.folio = folio;
+        this.modelo = modelo;
+        this.clasificacion = clasificacion;
+        this.precioRentaPorDia = precioRentaPorDia;
+        this.estado = estado;
+    }
+
+
+
     public String getFolio() {
         return folio;
     }

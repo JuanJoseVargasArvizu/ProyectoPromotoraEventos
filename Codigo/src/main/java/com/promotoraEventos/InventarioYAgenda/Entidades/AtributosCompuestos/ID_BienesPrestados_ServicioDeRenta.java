@@ -5,7 +5,7 @@ import java.util.Objects;
 
 import com.promotoraEventos.InventarioYAgenda.Entidades.BienDeAlquilerEntidad;
 import com.promotoraEventos.InventarioYAgenda.Entidades.RegistroServicioDeRentaEntidad;
-import com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica.BienDeAlquiler;
+
 
 public class ID_BienesPrestados_ServicioDeRenta implements Serializable {
     private RegistroServicioDeRentaEntidad id;

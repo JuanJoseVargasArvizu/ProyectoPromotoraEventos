@@ -20,6 +20,18 @@ public class ClienteEntidad {
 
     public ClienteEntidad(){}
 
+    
+
+    public ClienteEntidad(Integer id, String nombre, String contacto, double descuentoEnDecimales, int tipo) {
+        this.id = id;
+        this.nombre = nombre;
+        this.contacto = contacto;
+        this.descuentoEnDecimales = descuentoEnDecimales;
+        this.tipo = tipo;
+    }
+
+
+
     public int getId() {
         return id;
     }
