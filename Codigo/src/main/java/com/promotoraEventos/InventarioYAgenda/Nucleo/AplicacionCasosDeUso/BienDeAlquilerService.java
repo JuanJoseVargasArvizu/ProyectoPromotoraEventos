@@ -1,34 +1,38 @@
 package com.promotoraEventos.InventarioYAgenda.Nucleo.AplicacionCasosDeUso;
 
+import java.util.ArrayList;
+
+import org.springframework.stereotype.Component;
+
 import com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica.BienDeAlquiler;
 import com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica.GestorInventario;
 
+@Component 
 public class BienDeAlquilerService {
 
     private GestorInventario gestorInventario;
 
-    public BienDeAlquiler RegistrarNuevoBienDeAlquiler(String modelo, int clasificacion, double precioDeRentaPorDia){
-
-        BienDeAlquiler nuevoBien =  gestorInventario.RegistrarNuevoBienDeAlquiler(modelo,clasificacion,precioDeRentaPorDia);
-
-        return nuevoBien;
+    public void RegistrarNuevoBienDeAlquiler(String modelo, int clasificacion, double precioDeRentaPorDia){
+        gestorInventario.RegistrarNuevoBienDeAlquiler(modelo,clasificacion,precioDeRentaPorDia);
     }
 
-    public BienDeAlquiler ActualizarBienDeAlquiler(BienDeAlquiler bienActualizadnose,String modelo, int clasificacion, double precioDeRentaPorDia){
+    public void ActualizarBienDeAlquiler(String folio,String modelo, int clasificacion, double precioDeRentaPorDia){
 
-        gestorInventario.ActualizarBienDeAlquiler(bienActualizadnose, modelo, clasificacion, precioDeRentaPorDia, clasificacion);
-        return bienActualizadnose;
-    }
-
-    public boolean EliminarBienDeAlquiler(BienDeAlquiler bienSiendoEliminado){
+        gestorInventario.ActualizarBienDeAlquiler(folio, modelo, clasificacion, precioDeRentaPorDia);
         
-        if(gestorInventario.EliminarBienDeAlquiler(bienSiendoEliminado)){
-            return true;
-        }else{
-            return false;
-        }
     }
 
+    public void EliminarBienDeAlquiler(String folio){
+        gestorInventario.EliminarBienDeAlquiler(folio);
+    }
+
+    public ArrayList<BienDeAlquiler> ObtenerTodos(){
+        return gestorInventario.ObtenerTodos();
+    }
+
+    public BienDeAlquiler ObtenerBienPorId(String folio){
+        return gestorInventario.ObtenerPorId(folio);
+    }
     
 
 }

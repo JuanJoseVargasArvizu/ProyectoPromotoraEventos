@@ -3,11 +3,13 @@ package com.promotoraEventos.InventarioYAgenda.Nucleo.AplicacionCasosDeUso;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
+import org.springframework.stereotype.Component;
 
 import com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica.GestorServiciosDeRenta;
 import com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica.RegistroServicioDeRenta;
 import com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica.TeleOperador;
 
+@Component 
 public class RegistroServicioDeRentaService {
     
     private  GestorServiciosDeRenta gestorServiciosDeRenta;

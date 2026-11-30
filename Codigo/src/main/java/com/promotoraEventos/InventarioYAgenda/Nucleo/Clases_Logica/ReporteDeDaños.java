@@ -11,8 +11,9 @@ public class ReporteDeDaños {
 
     
 
-    public ReporteDeDaños(LocalDate m_fecha, String m_folioBienDañado, String m_descripcion,
+    public ReporteDeDaños(int m_id, LocalDate m_fecha, String m_folioBienDañado, String m_descripcion,
             String m_nombreEvento) {
+        this.m_id = m_id;
         this.m_fecha = m_fecha;
         this.m_folioBienDañado = m_folioBienDañado;
         this.m_descripcion = m_descripcion;

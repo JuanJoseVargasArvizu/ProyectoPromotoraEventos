@@ -30,8 +30,7 @@ public class Cliente_Adaptador implements Cliente_Repository {
     @Override
     public void EliminarCliente(Cliente cliente) {
         if(cliente_JPA_Repository.existsById(cliente.getId())){
-            ClienteEntidad clienteConvertido = ConvertirObjetoClienteAEntidad(cliente);
-            cliente_JPA_Repository.delete(clienteConvertido);
+            cliente_JPA_Repository.deleteById(cliente.getId());
         }
     }
 

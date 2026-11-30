@@ -1,40 +1,46 @@
 package com.promotoraEventos.InventarioYAgenda.AccesoDB;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import java.util.ArrayList;
+
+
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import com.promotoraEventos.InventarioYAgenda.Entidades.UsuarioEntidad;
-import com.promotoraEventos.InventarioYAgenda.JPA_Repository.Usuario_JPA_Repository;
+
+import com.promotoraEventos.InventarioYAgenda.Nucleo.AplicacionCasosDeUso.UsuarioService;
+import com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica.Usuario;
 
 
 @Controller 
 @RequestMapping(path="/usuario")
 public class UsuarioController {
-    @Autowired 
-    private Usuario_JPA_Repository usuarioRepository;
+     
+    private UsuarioService usuarioService;
+
+    public UsuarioController(UsuarioService usuarioService) {
+        this.usuarioService = usuarioService;
+    }
 
     @PostMapping(path="/agregar")
     public @ResponseBody boolean AgregarUsuario(@RequestParam String nombre,
 /* */                                           @RequestParam String contraseña,
 /* */                                           @RequestParam String rol){
-        UsuarioEntidad nuevoUsuario = new UsuarioEntidad();
-        nuevoUsuario.setNombre(nombre);
-        nuevoUsuario.setContraseña(contraseña);
-        nuevoUsuario.setContraseña(contraseña);
-        usuarioRepository.save(nuevoUsuario);
+        usuarioService.AgregarNuevoUsuario(nombre, contraseña, rol);    
         return true;
     }
 
-    public @ResponseBody Iterable<UsuarioEntidad> ObtenerUsuarios(){
-        return usuarioRepository.findAll();
+    @GetMapping(path = "/ObtenerTodos")
+    public @ResponseBody ArrayList<Usuario> ObtenerUsuarios(){
+        return usuarioService.ObtenerTodos();
     } 
 
-    public @ResponseBody UsuarioEntidad ObtenerClientePorId(@RequestParam String id){
-        return usuarioRepository.findById(id).orElse(null);
+    @GetMapping(path = "/ObtenerPorNombre")
+    public @ResponseBody Usuario ObtenerClientePorId(@RequestParam String nombre){
+        return usuarioService.ObtenerPorNombre(nombre);
     }
 
 }

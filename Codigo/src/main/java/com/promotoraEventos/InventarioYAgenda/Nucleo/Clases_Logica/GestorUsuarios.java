@@ -1,10 +1,18 @@
 package com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica;
 
+import java.util.ArrayList;
 
+import com.promotoraEventos.InventarioYAgenda.Nucleo.Repository.Usuario_Repository;
 
 public class GestorUsuarios {
 
-    public Usuario CrearUsuario(String nombre, String contraseña, String rol){
+    private Usuario_Repository usuario_Repository;
+
+    public GestorUsuarios(Usuario_Repository usuario_Repository) {
+        this.usuario_Repository = usuario_Repository;
+    }
+
+    public void CrearUsuario(String nombre, String contraseña, String rol){
         
         if ( !(rol == "Administrador") && !(rol == "Tele operador") && !(rol == "Empleado") ) {
             throw new IllegalArgumentException("Rol no valido");
@@ -15,20 +23,41 @@ public class GestorUsuarios {
         nuevoUsuario.setRol(rol);
         nuevoUsuario.setContraseña(contraseña);
 
-        return nuevoUsuario;
+        usuario_Repository.GuardarUsuario(nuevoUsuario);
     }
 
-    public boolean EliminarUsuario(Usuario usuario){
+    public void EliminarUsuario(String nombre){
+
+        if (!usuario_Repository.ExistePorId(nombre)) {
+            throw new IllegalArgumentException("Usuario no existe");
+        }
+        
+        Usuario usuario = usuario_Repository.ObtenerPorId(nombre);
+
         if (usuario.getRol() == "Administrador") {
-            return  false;
+            throw new IllegalArgumentException("No se puede borrar un administrador");
         }
 
-        return true;
+        usuario_Repository.EliminarUsuario(usuario);
 
     }
 
-    public Usuario ActualizarUsuario(Usuario usuarioActualizandose, String nombre, String contraseña, String rol){
+    public ArrayList<Usuario> ObtenerTodosLosUsuarios(){
+        return usuario_Repository.ObtenerTodos();
+    }
+
+    public Usuario ObtenerPorNombre(String nombre){
+        return usuario_Repository.ObtenerPorId(nombre);
+    }
+
+    public void ActualizarUsuario(String nombre, String contraseña, String rol){
         
+        if (!usuario_Repository.ExistePorId(nombre)) {
+            throw new IllegalArgumentException("Usuario no existe");
+        }
+        
+        Usuario usuarioActualizandose = usuario_Repository.ObtenerPorId(nombre);
+
         if ( !(rol == "Administrador") && !(rol == "Tele operador") && !(rol == "Empleado") ) {
             throw new IllegalArgumentException("Rol no valido");
         }
@@ -36,7 +65,9 @@ public class GestorUsuarios {
         usuarioActualizandose.setNombre(nombre);
         usuarioActualizandose.setContraseña(contraseña);
         usuarioActualizandose.setRol(rol);
-        return usuarioActualizandose;
+        
+        usuario_Repository.GuardarUsuario(usuarioActualizandose);
+
     }
 
 }
