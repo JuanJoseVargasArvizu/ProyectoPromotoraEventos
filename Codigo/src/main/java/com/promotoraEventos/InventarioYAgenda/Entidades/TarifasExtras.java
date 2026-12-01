@@ -17,7 +17,7 @@ import jakarta.persistence.Table;
 public class TarifasExtras implements Serializable{
     @Id 
     @ManyToOne 
-    @JoinColumn(name="id") 
+    @JoinColumn(name="idRegistro") 
     private RegistroServicioDeRentaEntidad id;
 
     @Id 

@@ -15,7 +15,26 @@ public class GestorServiciosDeRenta{
     }
 
 
+    public void AgregarTarifaExtraARegistro(int id, double tarifa){
+        RegistroServicioDeRenta registro = registroServicioDeRenta_Repository.ObtenerPorId(id);
+        registro.getTarifas().getTarifasExtras().add(tarifa);
+        registroServicioDeRenta_Repository.GuardarRegistroServicioDeRenta(registro);
+    }
 
+    public void EliminarTarifaExtraARegistro(int id, double tarifa){
+        RegistroServicioDeRenta registro = registroServicioDeRenta_Repository.ObtenerPorId(id);
+        ArrayList<Double> tarifasExtras = registro.getTarifas().getTarifasExtras();
+
+        for(int i = 0;i < tarifasExtras.size();i++){
+            if (tarifasExtras.get(i) == tarifa) {
+                tarifasExtras.remove(i);
+                break;
+            }
+        }
+
+        registroServicioDeRenta_Repository.GuardarRegistroServicioDeRenta(registro);
+
+    }
 
 
     public ArrayList<RegistroServicioDeRenta> ObtenerTodos(){
@@ -33,7 +52,16 @@ public class GestorServiciosDeRenta{
 
         nuevoRegistro.setIdCliente(idCliente);
         nuevoRegistro.setNombreEvento(evento);
+
+        Horarios nuevosHorarios = new Horarios(inicio, finalEvento, montaje, desmontaje);
+
+        nuevoRegistro.setHorarios(nuevosHorarios);
+
+        Tarifas nuevasTarifas = new Tarifas();
         
+        nuevoRegistro.setTarifas(nuevasTarifas);
+
+
         registroServicioDeRenta_Repository.GuardarRegistroServicioDeRenta(nuevoRegistro);
         
      

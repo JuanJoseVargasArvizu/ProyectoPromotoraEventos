@@ -2,11 +2,15 @@ package com.promotoraEventos.InventarioYAgenda.AdaptadoresJPA_Nucleo;
 
 import java.util.ArrayList;
 
+import org.springframework.stereotype.Component;
+
+
 import com.promotoraEventos.InventarioYAgenda.Entidades.BienDeAlquilerEntidad;
 import com.promotoraEventos.InventarioYAgenda.JPA_Repository.BienDeAlquiler_JPA_Repository;
 import com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica.BienDeAlquiler;
 import com.promotoraEventos.InventarioYAgenda.Nucleo.Repository.BienDeAlquiler_Repository;
 
+@Component 
 public class BienDeAlquiler_Adaptador implements BienDeAlquiler_Repository {
 
     private BienDeAlquiler_JPA_Repository bienDeAlquiler_JPA_Repository;
@@ -78,7 +82,9 @@ public class BienDeAlquiler_Adaptador implements BienDeAlquiler_Repository {
     }
 
     private BienDeAlquiler ConvertirEntidadBienAObjeto(BienDeAlquilerEntidad entidad){
+
         String folio = entidad.getFolio();
+        
         String modelo = entidad.getModelo();
         int clasificacion = entidad.getClasificacion();
         double precioDeRentaPorDia = entidad.getPrecioRentaPorDia();
@@ -89,7 +95,16 @@ public class BienDeAlquiler_Adaptador implements BienDeAlquiler_Repository {
     }
 
     private BienDeAlquilerEntidad ConvertirObjetoBienAEntidad(BienDeAlquiler objeto){
-        String folio = objeto.getFolio();
+        
+        String folio;
+
+        if (objeto.getFolio() == "SIN_FOLIO") {
+            folio = null;
+        }else{
+            folio = objeto.getFolio();
+        }
+
+        
         String modelo = objeto.getModelo();
         int clasificacion = objeto.getClasificacion();
         double precioDeRentaPorDia = objeto.getPrecioRentaPorDia();

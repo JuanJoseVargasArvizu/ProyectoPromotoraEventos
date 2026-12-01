@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,7 +27,7 @@ public class RegistroDeRentaController {
         this.registroServicioDeRentaService = registroServicioDeRentaService;
     }
 
-
+    
 
     @PostMapping(path="/agregar")
     public @ResponseBody void AgregarRegistro(
@@ -35,9 +36,7 @@ public class RegistroDeRentaController {
 /* */                                           @RequestParam LocalDateTime inicioEvento,
 /* */                                           @RequestParam LocalDateTime finalEvento,
 /* */                                           @RequestParam LocalDateTime montaje,
-/* */                                           @RequestParam LocalDateTime desmontaje,
-/* */                                           @RequestParam Double tarifaOperativa){
-
+/* */                                           @RequestParam LocalDateTime desmontaje){
 
         registroServicioDeRentaService.RegistrarNuevoServicio(clienteId, nombreEvento, inicioEvento, finalEvento, montaje, desmontaje);
     }
@@ -55,7 +54,14 @@ public class RegistroDeRentaController {
     @PostMapping(path="/agregarTarifaExtra")
     public @ResponseBody void AgregarTarifaExtra(@RequestParam Integer idRegistro, @RequestParam Double tarifa){
 
-            registroServicioDeRentaService.AgregarTarifaExtra(idRegistro, tarifa);
+        registroServicioDeRentaService.AgregarTarifaExtra(idRegistro, tarifa);
+
+    }
+
+    @DeleteMapping(path="/eliminarTarifaExtra")
+    public @ResponseBody void EliminarTarifaExtra(@RequestParam Integer idRegistro, @RequestParam Double tarifa){
+
+        registroServicioDeRentaService.EliminarTarifaExtra(idRegistro, tarifa);
 
     }
 
@@ -64,7 +70,7 @@ public class RegistroDeRentaController {
         registroServicioDeRentaService.AgregarNuevoBienPrestado(idRegistro, folio);
     }
 
-    @PostMapping(path = "/eliminarBienPrestado")
+    @DeleteMapping(path = "/eliminarBienPrestado")
     public @ResponseBody void EliminarBienPrestadoPorFolio(@RequestParam Integer idRegistro,@RequestParam String folio){
         registroServicioDeRentaService.EliminarBienPrestado(idRegistro, folio);
     }

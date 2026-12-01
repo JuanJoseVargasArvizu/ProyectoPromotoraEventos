@@ -12,16 +12,25 @@ public class GestorClientes {
         this.cliente_Repository = cliente_Repository;
     }
 
-    public void RegistrarNuevoCliente(String nombre, String contacto, double descuento, int tipo){
+    public Cliente RegistrarNuevoCliente(String nombre, String contacto, double descuento, int tipo){
+
+        if (!(ValidarDescuento(descuento))) {
+            throw new IllegalArgumentException("Descuento no valido");
+        }
+
+        if (!(TipoDeClienteEsValido(tipo))) {
+            throw new IllegalArgumentException("Tipo no valido");
+        }
+
         Cliente nuevoCliente = new Cliente();
         nuevoCliente.setNombre(nombre);
         nuevoCliente.setContacto(contacto);
         nuevoCliente.setDescuentoEnDecimales(descuento);
         nuevoCliente.setTipo(tipo);
-        cliente_Repository.GuardarCliente(nuevoCliente);
+        return cliente_Repository.GuardarCliente(nuevoCliente);
     }
 
-    public void ActualizarDatosCliente(int id, String nombre, String contacto, double descuentoEnDecimales){
+    public Cliente ActualizarDatosCliente(int id, String nombre, String contacto, double descuentoEnDecimales){
 
         if (!cliente_Repository.ExistePorId(id)) {
             throw new IllegalArgumentException("Cliente no existe");
@@ -29,16 +38,17 @@ public class GestorClientes {
         
         Cliente clienteActualizandose = cliente_Repository.ObtenerPorId(id);
 
-        if ( !(descuentoEnDecimales <= 1.0) && !(descuentoEnDecimales >= 0.0) ) {
-        }else{
-            throw new IllegalArgumentException("Descuento en decimales invalido");
+        if (!(ValidarDescuento(descuentoEnDecimales))) {
+            throw new IllegalArgumentException("Descuento no valido");
         }
+
+        
 
         clienteActualizandose.setDescuentoEnDecimales(descuentoEnDecimales);
         clienteActualizandose.setNombre(nombre);
         clienteActualizandose.setContacto(contacto);
         
-        cliente_Repository.GuardarCliente(clienteActualizandose);
+        return cliente_Repository.GuardarCliente(clienteActualizandose);
     }
 
     public void EliminarCliente(int id){
@@ -60,5 +70,22 @@ public class GestorClientes {
         return cliente_Repository.ObtenerPorId(id);
     }
 
+    private boolean ValidarDescuento(double descuentoEnDecimales){
+        if ( !(descuentoEnDecimales <= 1.0) && !(descuentoEnDecimales >= 0.0) ) {
+            return false;
+        }
+
+        return true;
+
+    }
+
+    private boolean TipoDeClienteEsValido(int tipo){
+        if (tipo == 1 || tipo ==2 || tipo ==3) {
+            return true;
+        }else{
+            return false;
+        }
+
+    }
 
 }

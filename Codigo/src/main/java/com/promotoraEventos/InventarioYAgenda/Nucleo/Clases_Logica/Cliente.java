@@ -21,7 +21,6 @@ public class Cliente {
     }
 
     public Cliente(){
-        this.m_id = 0;
         this.m_nombre = "SIN_NOMBRE";
         this.m_contacto = "SIN_CONTACTO";
         this.m_descuentoEnDecimales = 0;
@@ -61,6 +60,11 @@ public class Cliente {
         return this.m_tipo;
     }
     
+
+    public void setId(int m_id){
+        this.m_id = m_id;
+    }
+
     public int getId(){
         return this.m_id;
     }

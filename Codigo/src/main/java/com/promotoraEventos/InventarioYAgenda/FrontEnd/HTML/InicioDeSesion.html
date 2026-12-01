@@ -3,8 +3,8 @@
 <html>
 <head title="Iniciar Sesion">
     <meta charset="UTF-8" />
-    <script src="https://jquery.com"></script>
     <link rel="stylesheet" href="../CSS/InicioDeSesion.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <style>
 
@@ -22,16 +22,38 @@
         <button onclick="Validar()" >Iniciar Sesion</button>
     </div>
 
-    <script src="https://jquery.com"></script>
-    <script src="../JS/InicioDeSesion.js"></script>
 
     <script>
-        function Validar(){
-            $.post()
-            .done(function{
 
+        function Validar(){
+            
+            $.post("http://localhost:8081/usuario/validarUsuario",{nombre: $('#nombreUsuario').val(), contraseña: $('#contraseñaUsuario').val()})
+            .done(function(respuesta){
+                if(respuesta == true){
+
+                    localStorage.setItem("nombreUsuario",$('#nombreUsuario').val());
+
+                    $.get("http://localhost:8081/usuario/obtenerRolUsuario",{nombre: $('#nombreUsuario').val()})
+                    .done(function(respuesta){
+                        
+                        localStorage.setItem("rolUsuario", respuesta);
+        
+                        window.location.replace("MenuPrincipal.html");                    
+
+                    })
+                    
+                    
+
+
+                }else{
+                    alert("Acceso Denegado");
+                }
             })
+
+
         }
+
+
 
     </script>
 

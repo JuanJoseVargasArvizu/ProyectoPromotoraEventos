@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html>
+<head title="Pagina Principal">
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../CSS/MenuPrincipal.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+
+    </style>
+
+</head>
+<body>
+    <div id="contenedorPagina">
+        <img id="imagenEmpresa" src="../RecursosDelFrontEnd/LogoEmpresa.jpeg" alt="LOGO DE LA EMPRESA">
+        <h2><a href="TomarNuevoServicioDeRenta.html">Tomar nuevo servicio de renta</a></h2>
+
+        <h2><a href="RegistrarNuevoCliente.html">Registrar nuevo Cliente</a></h2>
+
+        <span id="rolUsuario"></span>
+        <span id="nombreUsuario"></span>
+        <button onclick="CerrarSesion()">CerrarSesion</button>
+
+    </div>
+
+
+    <script>
+
+        function CerrarSesion(){
+            localStorage.clear();
+            window.location.replace("InicioDeSesion.html");
+        }
+
+        $('#nombreUsuario').append(localStorage.getItem("nombreUsuario"));
+        $('#rolUsuario').append(localStorage.getItem("rolUsuario"));
+    </script>
+
+</body>
+
+
+</html>

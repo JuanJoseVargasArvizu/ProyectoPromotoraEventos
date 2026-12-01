@@ -16,7 +16,7 @@ import com.promotoraEventos.InventarioYAgenda.Nucleo.AplicacionCasosDeUso.Report
 import com.promotoraEventos.InventarioYAgenda.Nucleo.Clases_Logica.ReporteDeDaños;
 
 @Controller 
-@RequestMapping(name = "/reporteDeDaños")
+@RequestMapping(path = "/reporteDeDaños")
 public class ReporteDeDañosController {
     
     private ReporteDeDañosService reporteDeDañosService;
@@ -36,6 +36,16 @@ public class ReporteDeDañosController {
        reporteDeDañosService.CrearNuevoReporteDeDaños(id, folioBien, descripcion, Fecha, evento);
         return true;
     }
+
+    @PostMapping(path = "/actualizar")
+    public @ResponseBody boolean ActualizarReporte(@RequestParam Integer id,
+/* */                                           @RequestParam String folioBien,
+/* */                                           @RequestParam String evento,
+/* */                                           @RequestParam LocalDate Fecha,
+/* */                                           @RequestParam String descripcion){
+        reporteDeDañosService.ActualizarReporte(id, folioBien, descripcion, Fecha, evento);
+        return true;
+    } 
 
     @GetMapping(path="/obtenerTodos")
     public @ResponseBody ArrayList<ReporteDeDaños> ObtenerReportes(){

@@ -2,6 +2,8 @@ package com.promotoraEventos.InventarioYAgenda.AdaptadoresJPA_Nucleo;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
 import org.springframework.stereotype.Component;
 
@@ -44,13 +46,15 @@ public class RegistroServicioDeRenta_Adaptador implements RegistroServicioDeRent
 
     @Override 
     public void GuardarRegistroServicioDeRenta(RegistroServicioDeRenta registro){
+
         if(registroServicioDeRenta_JPA_Repository.existsById(registro.getId())){
             ActualizarRegistroServicioDeRenta(registro);
         }else{
-
-            
             RegistroServicioDeRentaEntidad entidadNueva = ConvertirObjetoRegistroAEntidad(registro);
+            entidadNueva.setId(null);
+
             registroServicioDeRenta_JPA_Repository.save(entidadNueva);
+            
         }
 
 
@@ -74,6 +78,10 @@ public class RegistroServicioDeRenta_Adaptador implements RegistroServicioDeRent
 
         // TIENE UNA LOGICA MUY COMPLEJA, ASI QUE MEJOR SE EXTRAJO COMO METODO
         ActualizarTarifasExtrasEntidad(registro);
+        ActualizarBienesPrestadosEntidad(registro);
+        
+        ConvertirBienesPrestadosAEntidades(registro);
+        
 
 
         ArrayList<BienesPrestados_ServicioDeRenta> entidadesBienesPrestados = ConvertirBienesPrestadosAEntidades(registro);
@@ -146,11 +154,11 @@ public class RegistroServicioDeRenta_Adaptador implements RegistroServicioDeRent
     }
 
     private RegistroServicioDeRentaEntidad ConvertirObjetoRegistroAEntidad(RegistroServicioDeRenta registro){
-        Integer id = registro.getId();
-
+        
         ClienteEntidad entidadCliente = cliente_JPA_Repository.findById(registro.getIdCliente())
         .orElseThrow(() -> new RuntimeException("Registro no encontrado con ID: " + registro.getIdCliente()));
-
+        
+        Integer id = registro.getId();
         String nombreEvento = registro.getNombreEvento();
         LocalDateTime inicioEvento = registro.getHorarios().getInicioEvento();
         LocalDateTime finalEvento = registro.getHorarios().getFinalEvento();
@@ -209,6 +217,7 @@ public class RegistroServicioDeRenta_Adaptador implements RegistroServicioDeRent
         
     }
 
+
     private ArrayList<String> ObtenerBienesPrestados(RegistroServicioDeRentaEntidad registro){
         Iterable<BienesPrestados_ServicioDeRenta> bienesPrestados = bienesPrestados_ServicioDeRenta_JPA_Repository.findAll();
         ArrayList<String> folios = new ArrayList<>();
@@ -246,5 +255,29 @@ public class RegistroServicioDeRenta_Adaptador implements RegistroServicioDeRent
     private int ObtenerIdCliente(RegistroServicioDeRentaEntidad registro){
         return registro.getCliente().getId();   
     }
+
+    private void ActualizarBienesPrestadosEntidad(RegistroServicioDeRenta registro) {
+    List<String> foliosVigentes = registro.getFoliosBienes();
+
+        for (BienesPrestados_ServicioDeRenta bienPrestado : bienesPrestados_ServicioDeRenta_JPA_Repository.findAll()) {
+            Integer idRegEnFila = bienPrestado.getIdRegistro() != null
+                    ? bienPrestado.getIdRegistro().getId()
+                    : null;
+
+            boolean perteneceARegistro = Objects.equals(idRegEnFila, registro.getId());
+            String folioFila = bienPrestado.getBienDeAlquiler() != null
+                    ? bienPrestado.getBienDeAlquiler().getFolio()
+                    : null;
+
+            if (perteneceARegistro && !foliosVigentes.contains(folioFila)) {
+                bienesPrestados_ServicioDeRenta_JPA_Repository.delete(bienPrestado);
+            }
+        }
+
+        ArrayList<BienesPrestados_ServicioDeRenta> entidadesBienesPrestados = ConvertirBienesPrestadosAEntidades(registro);
+        for (BienesPrestados_ServicioDeRenta entidadBien : entidadesBienesPrestados) {
+            bienesPrestados_ServicioDeRenta_JPA_Repository.save(entidadBien);
+        }
+}
 
 }

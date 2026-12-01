@@ -19,7 +19,7 @@ public class RegistroServicioDeRentaEntidad {
     private Integer id;
 
     @ManyToOne 
-    @JoinColumn(name= "nombre")
+    @JoinColumn(name= "idCliente")
     private ClienteEntidad cliente;
     
     private String evento;

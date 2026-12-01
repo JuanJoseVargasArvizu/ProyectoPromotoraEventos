@@ -15,6 +15,13 @@ public class RegistroServicioDeRentaService {
     private  GestorServiciosDeRenta gestorServiciosDeRenta;
     private  TeleOperador teleOperador;
 
+    
+
+    public RegistroServicioDeRentaService(GestorServiciosDeRenta gestorServiciosDeRenta, TeleOperador teleOperador) {
+        this.gestorServiciosDeRenta = gestorServiciosDeRenta;
+        this.teleOperador = teleOperador;
+    }
+
     public void RegistrarNuevoServicio(Integer cliente, String evento, LocalDateTime inicioEvento,
         /* */                                              LocalDateTime finalEvento, LocalDateTime montaje, LocalDateTime desmontaje){
 
@@ -37,7 +44,11 @@ public class RegistroServicioDeRentaService {
 
 
     public void AgregarTarifaExtra(int registroId, double tarifa){
+        gestorServiciosDeRenta.AgregarTarifaExtraARegistro(registroId, tarifa);
+    }
 
+    public void EliminarTarifaExtra(int registroId, double tarifa){
+        gestorServiciosDeRenta.EliminarTarifaExtraARegistro(registroId, tarifa);
     }
 
     public void EliminarRegistroServicioDeRenta(int id){

@@ -18,13 +18,19 @@ public class Cliente_Adaptador implements Cliente_Repository {
     }
 
     @Override
-    public void GuardarCliente(Cliente cliente) {
+    public Cliente GuardarCliente(Cliente cliente) {
+
+
         if (cliente_JPA_Repository.existsById(cliente.getId())) {
             ActualizarCliente(cliente);
-        }else{
-            ClienteEntidad clienteConvertido = ConvertirObjetoClienteAEntidad(cliente);
-            cliente_JPA_Repository.save(clienteConvertido);
         }
+
+        ClienteEntidad clienteConvertido = ConvertirObjetoClienteAEntidad(cliente);
+        clienteConvertido.setId(null);
+
+        ClienteEntidad clienteEntidad = cliente_JPA_Repository.save(clienteConvertido);
+        Cliente clienteActualizado = ConvertirEntidadClienteAObjeto(clienteEntidad);
+        return clienteActualizado;
     }
 
     @Override
@@ -35,12 +41,14 @@ public class Cliente_Adaptador implements Cliente_Repository {
     }
 
     @Override
-    public void ActualizarCliente(Cliente cliente) {
+    public Cliente ActualizarCliente(Cliente cliente) {
         // DE momento no hay condiciones para actualizar
         // UN CLIENTE
 
         ClienteEntidad clienteConvertido = ConvertirObjetoClienteAEntidad(cliente);
-        cliente_JPA_Repository.save(clienteConvertido);
+        ClienteEntidad clienteEntidadNueva = cliente_JPA_Repository.save(clienteConvertido);
+        Cliente clienteActualizado = ConvertirEntidadClienteAObjeto(clienteEntidadNueva);
+        return clienteActualizado;
 
     }
 
@@ -77,6 +85,7 @@ public class Cliente_Adaptador implements Cliente_Repository {
     } 
 
     private ClienteEntidad ConvertirObjetoClienteAEntidad(Cliente cliente){
+        
         Integer id = cliente.getId();
         String nombre = cliente.getNombre();
         String contacto = cliente.getContacto();

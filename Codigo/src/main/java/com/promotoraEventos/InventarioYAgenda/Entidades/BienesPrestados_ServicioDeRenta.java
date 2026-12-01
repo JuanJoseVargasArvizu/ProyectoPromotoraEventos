@@ -16,7 +16,7 @@ public class BienesPrestados_ServicioDeRenta{
     
     @Id
     @ManyToOne 
-    @JoinColumn(name="id")
+    @JoinColumn(name="idRegistro")
     private RegistroServicioDeRentaEntidad id;
     
     @Id

@@ -36,4 +36,12 @@ public class UsuarioService {
         return gestorUsuarios.ObtenerPorNombre(nombre);
     }
 
+    public boolean ValidarUsuario(String nombre, String contraseña){
+        return gestorUsuarios.ValidarUsuario(nombre,contraseña);
+    }
+
+    public String ObtenerRolUsuario(String nombre){
+        return gestorUsuarios.ObtenerRolUsuario(nombre);
+    }
+
 }

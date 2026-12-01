@@ -73,6 +73,12 @@ public class GestorInventario {
         return bienDeAlquiler_Repository.ObtenerPorId(folio);
     }
 
+    public void EstablecerComoDañado(String folio){
+        BienDeAlquiler bienDeAlquilerDañado = bienDeAlquiler_Repository.ObtenerPorId(folio);
+        bienDeAlquilerDañado.setEstado(3);
+        bienDeAlquiler_Repository.GuardarBienDeAlquiler(bienDeAlquilerDañado);
+    }
+
     private boolean ValidarClasificacion(int clasificacion){
         if (!(clasificacion == 1) && !(clasificacion == 2) && !(clasificacion == 3) && !(clasificacion == 4) ) {
             throw new IllegalArgumentException("Categoria no valida");
@@ -90,5 +96,6 @@ public class GestorInventario {
         return true;
 
     }
+
 
 }

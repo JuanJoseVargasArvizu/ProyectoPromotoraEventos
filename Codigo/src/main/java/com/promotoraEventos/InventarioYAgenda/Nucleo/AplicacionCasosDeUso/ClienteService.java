@@ -12,13 +12,18 @@ public class ClienteService{
     
     private GestorClientes gestorClientes;
     
+    
 
-    public void CrearNuevoCliente(String nombre, String contacto, double descuentoEnDecimales, int clasificacion){
-        gestorClientes.RegistrarNuevoCliente(nombre, contacto, descuentoEnDecimales, clasificacion);    
+    public ClienteService(GestorClientes gestorClientes) {
+        this.gestorClientes = gestorClientes;
     }
 
-    public void ActualizarCliente(int clienteActualizandose, String nombre, String contacto, double descuentoEnDecimales){
-        gestorClientes.ActualizarDatosCliente(clienteActualizandose, nombre, contacto, descuentoEnDecimales);
+    public Cliente CrearNuevoCliente(String nombre, String contacto, double descuentoEnDecimales, int clasificacion){
+        return gestorClientes.RegistrarNuevoCliente(nombre, contacto, descuentoEnDecimales, clasificacion);    
+    }
+
+    public Cliente ActualizarCliente(int clienteActualizandose, String nombre, String contacto, double descuentoEnDecimales){
+        return gestorClientes.ActualizarDatosCliente(clienteActualizandose, nombre, contacto, descuentoEnDecimales);
     }
 
     public void EliminarClientePorId(int clienteEliminandose){

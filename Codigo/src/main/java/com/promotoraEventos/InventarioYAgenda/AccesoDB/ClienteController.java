@@ -3,6 +3,7 @@ package com.promotoraEventos.InventarioYAgenda.AccesoDB;
 import java.util.ArrayList;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -23,14 +24,13 @@ public class ClienteController {
     }
 
     @PostMapping(path="/agregar")
-    public @ResponseBody boolean AgregarCliente(@RequestParam String nombre,
+    public @ResponseBody Cliente AgregarCliente(@RequestParam String nombre,
 /* */                                           @RequestParam String contacto,
 /* */                                           @RequestParam double descuentoEnDecimales,
 /* */                                           @RequestParam int tipo){
     
-        clienteService.CrearNuevoCliente(nombre, contacto, descuentoEnDecimales, tipo);
+        return clienteService.CrearNuevoCliente(nombre, contacto, descuentoEnDecimales, tipo);
 
-        return true;
     }
 
     @GetMapping(path="/obtenerTodos")
@@ -46,7 +46,7 @@ public class ClienteController {
         return clienteService.ObtenerClientePorId(id);
     }
 
-    @GetMapping(path="/eliminarPorId")
+    @DeleteMapping (path="/eliminarPorId")
     public @ResponseBody boolean eliminarClientePorId(@RequestParam Integer id){
         clienteService.EliminarClientePorId(id);
         return true; 

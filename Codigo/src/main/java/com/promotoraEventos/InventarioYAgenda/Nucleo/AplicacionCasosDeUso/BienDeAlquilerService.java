@@ -12,6 +12,12 @@ public class BienDeAlquilerService {
 
     private GestorInventario gestorInventario;
 
+    
+
+    public BienDeAlquilerService(GestorInventario gestorInventario) {
+        this.gestorInventario = gestorInventario;
+    }
+
     public void RegistrarNuevoBienDeAlquiler(String modelo, int clasificacion, double precioDeRentaPorDia){
         gestorInventario.RegistrarNuevoBienDeAlquiler(modelo,clasificacion,precioDeRentaPorDia);
     }

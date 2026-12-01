@@ -14,7 +14,7 @@ public class GestorUsuarios {
 
     public void CrearUsuario(String nombre, String contraseña, String rol){
         
-        if ( !(rol == "Administrador") && !(rol == "Tele operador") && !(rol == "Empleado") ) {
+        if ( !(rol.equals("Administrador")) && !(rol.equals("Tele operador")) && !(rol.equals("Empleado")) ) {
             throw new IllegalArgumentException("Rol no valido");
         }
 
@@ -48,6 +48,31 @@ public class GestorUsuarios {
 
     public Usuario ObtenerPorNombre(String nombre){
         return usuario_Repository.ObtenerPorId(nombre);
+    }
+
+    public boolean ValidarUsuario(String nombre, String contraseña){
+        if (!usuario_Repository.ExistePorId(nombre)) {
+            return false;
+        }
+
+        Usuario usuario = usuario_Repository.ObtenerPorId(nombre);
+
+        if (usuario.getContraseña().equals(contraseña)) {
+            return true;
+        }else{
+            return false;
+        }
+
+    }
+
+    public String ObtenerRolUsuario(String nombre){
+
+        if (!usuario_Repository.ExistePorId(nombre)) {
+            throw new IllegalArgumentException("No existe el usuario");
+        }
+
+        Usuario usuario = usuario_Repository.ObtenerPorId(nombre);
+        return usuario.getRol();
     }
 
     public void ActualizarUsuario(String nombre, String contraseña, String rol){
