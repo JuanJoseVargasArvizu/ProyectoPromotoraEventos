@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: http://localhost:8081/bienDeAlquiler/obtenerPorId?folio=990c85b1-8965-4bae-93b7-ac0127d0ed0e
+method: GET
+queryParams:
+  folio: 990c85b1-8965-4bae-93b7-ac0127d0ed0e
+body:
+  type: json
+  content: ""
+order: 1934

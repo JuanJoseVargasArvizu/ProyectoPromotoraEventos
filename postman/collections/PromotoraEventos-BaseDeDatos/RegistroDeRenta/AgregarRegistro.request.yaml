@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8081/registroRenta/agregar?clienteId=1&nombreEvento=PruebaFechas&inicioEvento=2026-12-20T20:00:00&finalEvento=2026-12-20T14:00:00&montaje=2026-12-20T16:00:00&desmontaje=2026-12-20T15:00:00
+method: POST
+queryParams:
+  clienteId: "1"
+  nombreEvento: PruebaFechas
+  inicioEvento: 2026-12-20T20:00:00
+  finalEvento: 2026-12-20T14:00:00
+  montaje: 2026-12-20T16:00:00
+  desmontaje: 2026-12-20T15:00:00
+order: 4765

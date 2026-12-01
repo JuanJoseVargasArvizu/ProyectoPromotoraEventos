@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8081/registroRenta/agregarTarifaExtra?idRegistro=1&tarifa=125.5
+method: POST
+queryParams:
+  idRegistro: "1"
+  tarifa: "125.5"
+order: 3309

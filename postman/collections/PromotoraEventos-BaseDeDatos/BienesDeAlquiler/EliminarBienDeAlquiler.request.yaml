@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: http://localhost:8081/bienDeAlquiler/eliminarPorFolio?folio=58a1b9ad-ce16-411c-adc9-50c1edea3951
+method: DELETE
+queryParams:
+  - key: folio
+    value: 58a1b9ad-ce16-411c-adc9-50c1edea3951
+    disabled: false
+    description: ""
+order: 2000

@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8081/cliente/eliminarPorId?id=4
+method: DELETE
+queryParams:
+  - key: id
+    value: "4"
+    disabled: false
+    description: ""
+order: 2000

@@ -1,0 +1,8 @@
+$kind: http-request
+name: AgregarBienPrestado
+url: http://localhost:8081/registroRenta/agregarBienPrestado?idRegistro=1&folio=5a886f0c-8806-4353-bf87-6563fae0d468
+method: POST
+queryParams:
+  idRegistro: "1"
+  folio: 5a886f0c-8806-4353-bf87-6563fae0d468
+order: 2805

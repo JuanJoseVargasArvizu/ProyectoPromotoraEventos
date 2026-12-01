@@ -1,0 +1,17 @@
+$kind: http-request
+description: ""
+url: http://localhost:8081/usuario/validarUsuario?nombre=Miguel Angel&contraseña=794658
+method: POST
+queryParams:
+  - key: nombre
+    value: Miguel Angel
+    disabled: false
+    description: ""
+  - key: contraseña
+    value: "794658"
+    disabled: false
+    description: ""
+body:
+  type: json
+  content: ""
+order: 1510

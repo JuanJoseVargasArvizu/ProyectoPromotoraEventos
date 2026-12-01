@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: http://localhost:8081/usuario/obtenerRolUsuario?nombre=Miguel Angel
+method: GET
+queryParams:
+  nombre: Miguel Angel
+body:
+  type: json
+  content: ""
+order: 1718

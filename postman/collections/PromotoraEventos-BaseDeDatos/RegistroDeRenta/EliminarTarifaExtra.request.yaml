@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8081/registroRenta/eliminarTarifaExtra?idRegistro=1&tarifa=450.0
+method: DELETE
+queryParams:
+  - key: idRegistro
+    value: "1"
+    disabled: false
+    description: ""
+  - key: tarifa
+    value: "450.0"
+    disabled: false
+    description: ""
+order: 3000

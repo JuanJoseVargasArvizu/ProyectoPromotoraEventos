@@ -1,0 +1,12 @@
+$kind: http-request
+description: ""
+url: http://localhost:8081/bienDeAlquiler/agregar?modelo=BienPrueba&clasificacion=1&precioRentaPorDia=0.0
+method: POST
+queryParams:
+  modelo: BienPrueba
+  clasificacion: "1"
+  precioRentaPorDia: "0.0"
+body:
+  type: json
+  content: ""
+order: 1000

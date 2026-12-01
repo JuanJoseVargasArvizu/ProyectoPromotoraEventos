@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8081/cliente/agregar?nombre=DatoMalo&contacto=test@correo.com&descuentoEnDecimales=cero&tipo=uno
+method: POST
+queryParams:
+  nombre: DatoMalo
+  contacto: test@correo.com
+  descuentoEnDecimales: cero
+  tipo: uno
+order: 1000

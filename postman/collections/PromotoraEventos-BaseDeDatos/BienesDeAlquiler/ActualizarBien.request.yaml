@@ -1,0 +1,13 @@
+$kind: http-request
+description: ""
+url: http://localhost:8081/bienDeAlquiler/actualizar?folio=FOLIO-NO-EXISTE&modelo=ModeloFantasma&clasificacion=2&precioRentaPorDia=800.0
+method: POST
+queryParams:
+  folio: FOLIO-NO-EXISTE
+  modelo: ModeloFantasma
+  clasificacion: "2"
+  precioRentaPorDia: "800.0"
+body:
+  type: json
+  content: ""
+order: 1046

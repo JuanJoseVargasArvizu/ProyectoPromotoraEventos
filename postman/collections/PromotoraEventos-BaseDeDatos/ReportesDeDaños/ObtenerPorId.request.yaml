@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8081/reporteDeDaños/obtenerPorId?id
+method: GET
+queryParams:
+  - key: id
+    value: null
+    disabled: false
+    description: ""
+order: 4000

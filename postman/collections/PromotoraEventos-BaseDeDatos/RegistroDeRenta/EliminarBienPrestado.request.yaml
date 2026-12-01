@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8081/registroRenta/eliminarBienPrestado?idRegistro=1&folio=fbd99e6e-48de-4f5c-bfe2-b476680f4fbf
+method: DELETE
+queryParams:
+  idRegistro: "1"
+  folio: fbd99e6e-48de-4f5c-bfe2-b476680f4fbf
+order: 2000

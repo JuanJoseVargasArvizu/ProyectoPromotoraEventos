@@ -1,0 +1,25 @@
+$kind: http-request
+url: http://localhost:8081/reporteDeDaños/actualizar?id&folioBien&evento&fecha&descripcion
+method: POST
+queryParams:
+  - key: id
+    value: null
+    disabled: false
+    description: ""
+  - key: folioBien
+    value: null
+    disabled: false
+    description: ""
+  - key: evento
+    value: null
+    disabled: false
+    description: ""
+  - key: fecha
+    value: null
+    disabled: false
+    description: ""
+  - key: descripcion
+    value: null
+    disabled: false
+    description: ""
+order: 2000

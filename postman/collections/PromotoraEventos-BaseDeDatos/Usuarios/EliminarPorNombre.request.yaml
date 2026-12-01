@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:8081/usuario/eliminarPorNombre?nombre=Miguel Angel
+method: DELETE
+queryParams:
+  nombre: Miguel Angel
+order: 2000

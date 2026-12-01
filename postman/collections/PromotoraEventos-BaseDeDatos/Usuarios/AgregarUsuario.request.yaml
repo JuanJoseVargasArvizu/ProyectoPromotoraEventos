@@ -1,0 +1,21 @@
+$kind: http-request
+description: ""
+url: http://localhost:8081/usuario/agregar?nombre=Ximena&contraseña=Xamon238&rol=Administrador
+method: POST
+queryParams:
+  - key: nombre
+    value: Ximena
+    disabled: false
+    description: ""
+  - key: contraseña
+    value: Xamon238
+    disabled: false
+    description: ""
+  - key: rol
+    value: Administrador
+    disabled: false
+    description: ""
+body:
+  type: json
+  content: ""
+order: 1000

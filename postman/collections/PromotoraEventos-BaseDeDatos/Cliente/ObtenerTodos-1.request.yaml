@@ -1,0 +1,5 @@
+$kind: http-request
+name: ObtenerTodos
+url: http://localhost:8081/cliente/obtenerTodos
+method: GET
+order: 3000

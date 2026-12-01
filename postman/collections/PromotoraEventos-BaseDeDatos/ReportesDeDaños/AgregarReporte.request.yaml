@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://localhost:8081/reporteDeDaños/agregar?id=3&folioBien=fbd99e6e-48de-4f5c-bfe2-b476680f4fbf&evento=ConferenciaAnual&Fecha=2026-12-14&descripcion=Detalle%20reportado%20en%20revision%20inicial
+method: POST
+queryParams:
+  folioBien: fbd99e6e-48de-4f5c-bfe2-b476680f4fbf
+  evento: ConferenciaAnual
+  Fecha: 2026-12-14
+  id: "3"
+  descripcion: Detalle%20reportado%20en%20revision%20inicial
+order: 1000

@@ -1,0 +1,10 @@
+$kind: http-request
+name: ObtenerPorId
+url: http://localhost:8081/cliente/obtenerPorId?id=4
+method: GET
+queryParams:
+  - key: id
+    value: "4"
+    disabled: false
+    description: ""
+order: 2460
