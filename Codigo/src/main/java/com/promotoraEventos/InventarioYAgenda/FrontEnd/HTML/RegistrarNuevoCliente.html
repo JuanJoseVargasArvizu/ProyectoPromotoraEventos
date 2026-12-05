@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+
+<html>
+<head title="Pagina Principal">
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../CSS/TomarNuevoServicioDeRenta.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+
+    </style>
+
+</head>
+<body>
+    <div id="contenedorPagina">
+       <h1>Registrar Nuevo Cliente</h1>
+       Nombre: <br>
+       <br>
+       <input id="nombre" type="text"><br>
+       <br>
+       Tipo: <br>
+       <br>
+       <select name="" id="tipo">
+            <option value="0">Seleccion</option>
+            <option value=1>Informal</option>
+            <option value=2>Empresa privada</option>
+            <option value=3>Gubernamental</option>
+        </select><br>
+        <br>
+        Contacto: <br>
+        <br>
+        <input id="contacto" type="text"><br>
+        <br>
+        Descuento(Decimales) : <br>
+        <br>
+        <input id="descuento" type="number"><br>
+        <br>
+        <button onclick="finalizar()">Guardar</button>
+    </div>
+
+
+    <script>
+        
+        function finalizar(){
+
+            if($("#descuento").val() <= 1 && $("#descuento").val() >= 0 ){
+
+                $.post("http://localhost:8081/cliente/agregar",
+                {
+                    nombre:$("#nombre").val(),
+                    contacto:$("#contacto").val(),
+                    descuentoEnDecimales:$("#descuento").val(),
+                    tipo: $("#tipo").val()
+                })
+                .done(function(respuesta){
+                    
+                })
+
+            }else{
+                alert("Datos no validos");
+            }
+
+        }
+    </script>
+
+</body>
+
+
+</html>

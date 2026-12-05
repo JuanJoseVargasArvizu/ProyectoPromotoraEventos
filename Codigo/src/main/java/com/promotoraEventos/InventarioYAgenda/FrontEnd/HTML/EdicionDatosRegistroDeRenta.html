@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html>
+<head title="Pagina Principal">
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../CSS/MenuPrincipal.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+
+    </style>
+
+</head>
+<body>
+    <div id="contenedorPagina">
+        <h1 id="titulo"></h1>
+        <h2 id="estado"></h2>
+        ID Renta: <span id="idRenta"></span><br>
+        ID Cliente: <input id="idCliente" type="number"><br>
+        <br>
+        Horarios:
+        <ul>
+            <li>Inicio Evento: <input id="inicioEvento" type="datetime-local"></li>
+            <li>FinalEvento: <input type="datetime-local" id="finalEvento"> </li>
+            <li>Montaje: <input id="montaje" type="datetime-local"></li>
+            <li>Desmontaje: <input id="desmontaje" type="datetime-local"></li>
+        </ul>
+        <br>
+        Bienes siendo rentados:
+        <ul id="listaFolios">
+            
+        </ul>
+        <br>
+        Tarifa operativa: <span id="tarifaOperativa"></span><br>
+        <br>
+        Tarifas Extras:
+        <ul id="listaTarifasExtras">
+            
+        </ul>
+        
+        
+
+    </div>
+
+
+    <script>
+       
+
+       function CargarRegistro(){
+            const tituloHTML = document.getElementById("titulo");
+            let parametrosURL = new URLSearchParams(window.location.search);
+            let idRegistro = parametrosURL.get("id");
+
+            $.get("http://localhost:8081/registroRenta/obtenerPorId",{id:idRegistro})
+            .done(function(registro){
+                tituloHTML.textContent = registro.nombreEvento;
+                document.getElementById("estado").textContent = "Estado (No convertido): "+registro.estado;
+                document.getElementById("idRenta").textContent = registro.id;
+                $("#idCliente").val(registro.idCliente);
+                $("#inicioEvento").val(registro.horarios.inicioEvento);
+                $("#finalEvento").val(registro.horarios.finalEvento);
+                $("#montaje").val(registro.horarios.montaje);
+                $("#desmontaje").val(registro.horarios.desmontaje);
+                
+                registro.foliosBienes.forEach(function(folio){
+
+                    
+                    let nuevoBotonEliminar = document.createElement("button");
+                    nuevoBotonEliminar.textContent = "Eliminar";
+                    
+                    let nuevoElementoLista = document.createElement("li");
+                    nuevoElementoLista.textContent = folio;
+                    nuevoElementoLista.appendChild(nuevoBotonEliminar);
+                    
+                    document.getElementById("listaFolios").appendChild(nuevoElementoLista);
+
+                });
+
+                document.getElementById("tarifaOperativa").textContent = registro.tarifas.tarifaOperativa;
+
+                registro.tarifas.tarifasExtras.forEach(function(tarifa){
+                    let nuevoElementoLista = document.createElement("li");
+                    nuevoElementoLista.textContent = tarifa;
+
+                    let nuevoBotonEliminar = document.createElement("button");
+                    nuevoBotonEliminar.textContent = "Eliminar";
+
+                    document.getElementById("listaTarifasExtras").appendChild(nuevoElementoLista);
+                    document.getElementById("listaTarifasExtras").appendChild(nuevoBotonEliminar);
+                });
+
+                let nuevoElementoLista = document.createElement("li");
+                let nuevoBoton = document.createElement("button");                
+                nuevoBoton.textContent = "Agregar";
+                nuevoElementoLista.appendChild(nuevoBoton);
+                document.getElementById("listaTarifasExtras").appendChild(nuevoElementoLista);
+
+            })
+
+
+       }
+
+       function Editar(){
+            let parametrosURL = new URLSearchParams(window.location.search);
+            let idRegistro = parametrosURL.get("id");
+            window.location.replace("EdicionDatosRegistroDeRenta.html?id="+idRegistro);
+       }
+
+       CargarRegistro();
+
+    </script>
+
+</body>
+
+
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html>
+<head title="Pagina Principal">
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../CSS/MenuPrincipal.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+
+    </style>
+
+</head>
+<body>
+    <div id="contenedorPagina">
+        <h1 id="titulo"></h1>
+
+
+    </div>
+
+
+    <script>
+
+        function CargarReporte(){
+            let parametrosURL = new URLSearchParams(window.location.search);
+            let idReporte = parametrosURL.get("id");
+
+            $.get("http://localhost:8081/reporteDeDaños/obtenerPorId",{id: idReporte})
+            .done(function(reporte){
+                document.getElementById("titulo").textContent = reporte.folioBienDañado;
+            })
+
+        }
+
+        CargarReporte();
+
+    </script>
+
+</body>
+
+
+</html>

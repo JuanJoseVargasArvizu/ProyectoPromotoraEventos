@@ -115,7 +115,7 @@
                     montaje: $("#montajeInput").val(),
                     desmontaje: $("#desmontajeInput").val()
                 }).done(function(respuesta){
-                    window.location.replace("MenuPrincipal.html");
+                    window.location.replace("EdicionDatosRegistroDeRenta.html?id="+respuesta.id);
             })
         }
 
@@ -138,7 +138,7 @@
                     montaje: $("#montajeInput").val(),
                     desmontaje: $("#desmontajeInput").val()
                 }).done(function(respuesta){
-                    window.location.replace("MenuPrincipal.html");
+                    window.location.replace("EdicionDatosRegistroDeRenta.html?id="+respuesta.id);
                 })
             });
 

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+
+<html>
+<head title="Pagina Principal">
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../CSS/MenuPrincipal.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+
+    </style>
+
+</head>
+<body>
+    <div id="contenedorPagina">
+        <h1>Reportes de daños</h1>
+        <ul id="listaReportes">
+        </ul>
+
+
+    </div>
+
+
+    <script>
+        function CargarReportes(){
+
+            const listaHTML = document.getElementById("listaReportes");
+
+            $.get("http://localhost:8081/reporteDeDaños/obtenerTodos",{})
+            .done(function(reportes){
+
+                reportes.forEach(function(reporte){
+                   
+                    let nuevoH2 = document.createElement("h2");
+                    nuevoH2.textContent = reporte.folioBienDañado;
+                    
+                    let nuevoBoton = document.createElement("button");
+                    nuevoBoton.textContent = "Abrir";
+                    nuevoBoton.onclick = function () {
+                        window.location.replace("./DatosReporteDeDaños.html?id=" + reporte.id);
+                    };
+
+                    let nuevoElementoLista = document.createElement("li");
+                    nuevoElementoLista.appendChild(nuevoH2);
+                    nuevoElementoLista.insertAdjacentHTML("beforeend","Descripcion: "+reporte.descripcion+"<br>");
+                    nuevoElementoLista.appendChild(nuevoBoton);
+
+                    listaHTML.appendChild(nuevoElementoLista);
+                });
+                
+            })
+        }
+
+        CargarReportes();
+
+    </script>
+
+</body>
+
+
+</html>
