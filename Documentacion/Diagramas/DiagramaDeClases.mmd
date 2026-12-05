@@ -3,20 +3,28 @@ classDiagram
 
 
 class TeleOperador{
-    + TomarDatosCliente(String datos) void
-    + TomarDatosServicioDeRenta(String datos) void
+    + ValidarDatosCliente(String nombre, String contacto) boolean
+    + ValidarDatosServicioDeRenta(String evento, LocalDateTime inicioEvento, LocalDateTime finalEvento, LocalDateTime montaje, LocalDateTime desmontaje) boolean
 }
 
 
 %% REGISTROS DE SERVICIO DE RENTA
 %%-------------------------------
-class GestorServiciosDeRenta{
-    + RegistrarNuevoServicioDeRenta(RegistroServicioDeRenta nuevoRegistro) void
-    + ConfirmarServicioEnCotizacion(String id) void
-    + FinalizarRegistroConfirmado(String id) void
-    + ActualizarDatosRegistro(String id,RegistroServicioDeRenta registroActualizado) void
-    + ObtenerRegistros() ArrayList RegistroServicioDeRenta
-    + ObtenerRegistroPorID(String id) RegistroServicioDeRenta
+class GestorServiciosDeRenta {
+    -RegistroServicioDeRenta_Repository registroServicioDeRenta_Repository
+    +GestorServiciosDeRenta(RegistroServicioDeRenta_Repository registroServicioDeRentaRepository)
+    +AgregarTarifaExtraARegistro(int id, double tarifa) void
+    +EliminarTarifaExtraARegistro(int id, double tarifa) void
+    +ObtenerTodos() ArrayList~RegistroServicioDeRenta~
+    +ObtenerPorId(int id) RegistroServicioDeRenta
+    +RegistrarNuevoServicioDeRenta(int idCliente, String evento, LocalDateTime inicio, LocalDateTime finalEvento, LocalDateTime montaje, LocalDateTime desmontaje) void
+    +EliminarRegistroServicioDeRenta(int id) void
+    +AgregarBienPrestado(int id, String folio) void
+    +EliminarBienPrestado(int id, String folio) void
+    +ConfirmarServicioEnCotizacion(int id) void
+    +FinalizarRegistroConfirmado(int id) void
+    +ActualizarClienteYEvento(int id, int idCliente, String evento) void
+    +ActualizarHorarios(int id, LocalDateTime inicio, LocalDateTime fin, LocalDateTime montaje, LocalDateTime desmontaje) void
 }
 
 class RegistroServicioDeRenta{
@@ -28,14 +36,6 @@ class RegistroServicioDeRenta{
     - Tarifas m_tarifas
 }
 
-class RegistroCotizandose{
-}
-
-class RegistroConfirmado{
-}
-
-class RegistroFinalizado{
-}
 
 class Tarifas{
     - ArrayList Double m_tarifasExtras
@@ -43,58 +43,65 @@ class Tarifas{
 }
 
 GestorServiciosDeRenta -- RegistroServicioDeRenta
+GestorServiciosDeRenta --> RegistroServicioDeRenta_Repository : Integra
+RegistroServicioDeRenta --> Tarifas : Implementa
 
-RegistroServicioDeRenta -- RegistroConfirmado
-RegistroServicioDeRenta -- RegistroCotizandose
-RegistroServicioDeRenta -- RegistroFinalizado
 
-RegistroServicioDeRenta -- Tarifas
+%% PRESUPUESTADOR
+%%---------------
+class Presupuestador {
+    +AgregarTarifaExtra(Tarifas tarifas, double tarifaExtra) Tarifas
+    +EliminarTarifaExtra(Tarifas tarifas, double tarifaEliminandose) Tarifas
+    +EstablecerTarifaOperativa(Tarifas tarifas, double tarifaOperativa) Tarifas
+    -validarTarifa(double tarifa) boolean
+}
 
 
 %% CLIENTES
 %%---------
-class GestorClientes{
-    + RegistrarNuevoCliente(String nombre, String contacto, doubel descuento, int tipo) void
-    + ActualizarDatosCliente(String nombreClienteActualizando, Cliente clienteActualizado) void
-    + BuscarCliente(String nombre) Cliente
+class GestorClientes {
+    -Cliente_Repository cliente_Repository
+    +GestorClientes(Cliente_Repository cliente_Repository)
+    +RegistrarNuevoCliente(String nombre, String contacto, double descuento, int tipo) Cliente
+    +ActualizarDatosCliente(int id, String nombre, String contacto, double descuentoEnDecimales) Cliente
+    +EliminarCliente(int id) void
+    +ObtenerTodos() ArrayList~Cliente~
+    +ObtenerClientePorId(int id) Cliente
+    -ValidarDescuento(double descuentoEnDecimales) boolean
+    -TipoDeClienteEsValido(int tipo) boolean
 }
 
 class Cliente{
     - int id
+    - int m_tipo
     - String m_nombre
     - String m_contacto
     - double m_descuentoEnDecimales
 }
 
-class ClienteFiscal{
-}
-
-class ClienteEmpresaPrivada{
-}
-
-class ClienteInformal{
-}
-
-GestorClientes -- Cliente
-
-Cliente -- ClienteFiscal
-Cliente -- ClienteEmpresaPrivada
-Cliente -- ClienteInformal
-
-
+GestorClientes -- Clientes
+GestorClientes -- Cliente_Repository : Integra
 
 %% INVENTARIO
 %%------------
 class GestorInventario{
-    + RegistrarNuevoBienDeAlquiler(String modelo, int clasificacion, double precioRentaPorDia) void
-    + ActualizarBienDeAlquiler(String folio, BienDeAlquiler bienActualizado) void
-    + EliminarBienDeAlquiler(String folio) void
-    + BuscarPorFolio(String folio) BienDeAlquiler
+    -BienDeAlquiler_Repository bienDeAlquiler_Repository
+    +GestorInventario(BienDeAlquiler_Repository bienDeAlquiler_Repository)
+    +RegistrarNuevoBienDeAlquiler(String modelo, int clasificacion, double precioRentaPorDia) void
+    +ActualizarBienDeAlquiler(String folio, String modelo, int clasificacion, double precioRentaPorDia) void
+    +EliminarBienDeAlquiler(String folio) void
+    +ObtenerTodos() ArrayList~BienDeAlquiler~
+    +ObtenerPorId(String folio) BienDeAlquiler
+    +EstablecerComoDañado(String folio) void
+    -ValidarClasificacion(int clasificacion) boolean
+    -ValidarPrecioDeRenta(double precioRentaPorDia) boolean
+    
 
     %% DEFINIR QUE SERA EL REPORTE (PDF o que honda)
     %%----------------------------------------------
     + GenerarReporteEstadoInventario() 
 }
+
 
 class BienDeAlquiler{
     - String m_folio
@@ -104,6 +111,27 @@ class BienDeAlquiler{
     - int m_estado
 }
 
+
+
+
+GestorInventario -- BienDeAlquiler
+GestorInventario -- BienDeAlquiler_Repository : Integra
+
+
+
+%% REPORTES DE DAÑOS
+%%-------------------
+
+class GestorReportesDeDaños {
+    -ReporteDeDaños_Repository reporteDeDaños_Repository
+    +GestorReportesDeDaños(ReporteDeDaños_Repository reporteDeDaños_Repository)
+    +CrearNuevoReporteDeDaños(int id, String folioBienDañado, String descripcion, LocalDate fecha, String nombreEvento) void
+    +EliminarReporteDeDaños(int id) void
+    +ActualizarReporteDeDaños(int id, String folioBienDañado, String descripcion, LocalDate fecha, String nombreEvento) void
+    +ObtenerTodos() ArrayList~ReporteDeDaños~
+    +ObtenerPorId(int id) ReporteDeDaños
+}
+
 class ReporteDeDaños{
     - LocalDate m_fecha
     - String m_folio
@@ -111,16 +139,21 @@ class ReporteDeDaños{
     - String m_evento
 }
 
-
-GestorInventario -- BienDeAlquiler
-
+GestorReportesDeDaños -- ReporteDeDaños
+GestorReportesDeDaños -- ReporteDeDaños_Repository : Integra
 
 %% USUARIOS
 %%----------
-class GestorUsuarios{
-    + CrearUsuario(String nombre, String contraseña) void
-    + EliminarUsuario(String nombre) void
-    + BuscarPorNombre(String nombre) Usuario
+class GestorUsuarios {
+    -Usuario_Repository usuario_Repository
+    +GestorUsuarios(Usuario_Repository usuario_Repository)
+    +CrearUsuario(String nombre, String contraseña, String rol) void
+    +EliminarUsuario(String nombre) void
+    +ObtenerTodosLosUsuarios() ArrayList~Usuario~
+    +ObtenerPorNombre(String nombre) Usuario
+    +ValidarUsuario(String nombre, String contraseña) boolean
+    +ObtenerRolUsuario(String nombre) String
+    +ActualizarUsuario(String nombre, String contraseña, String rol) void
 }
 
 class Usuario{
@@ -129,11 +162,220 @@ class Usuario{
 }
 
 
+GestorUsuarios -- Usuario
+GestorUsuarios -- Usuario_Repository : Integra
 
-%% PRESUPUESTADOR
-%% ---------------
-class Presupuestador{
-    + EstablecerTarifaOperativa(double tarifa, String idRegistro) void
-    + AgregarTarifaExtra(double tarifa, String idRegistro)
-    + EliminarTarifaExtra(duble valorDeTarifaAEliminar, String idRegistro)
+%% CLASES SERVICIO
+%%----------------
+
+class ClienteService{
+    - TeleOperador m_teleOperador
+    - GestorClientes m_gestorClientes
+    +CrearNuevoCliente(String nombre, String contacto, double descuentoEnDecimales, int clasificacion) Cliente
+    +ActualizarCliente(int clienteActualizandose, String nombre, String contacto, double descuentoEnDecimales) Cliente
+    +EliminarClientePorId(int clienteEliminandose) void
+    +ObtenerTodos() ArrayList ~Cliente~
+    +ObtenerClientePorId(int id) Cliente
 }
+
+class BienDeAlquilerService{
+    +BienDeAlquilerService(GestorInventario gestorInventario)
+    +RegistrarNuevoBienDeAlquiler(String modelo, int clasificacion, double precioDeRentaPorDia) void
+    +ActualizarBienDeAlquiler(String folio, String modelo, int clasificacion, double precioDeRentaPorDia) void
+    +EliminarBienDeAlquiler(String folio) void
+    +ObtenerTodos() ArrayList~BienDeAlquiler~
+    +ObtenerBienPorId(String folio) BienDeAlquiler
+}
+
+class RegistroServicioDeRentaService{
+    - GestorServiciosDeRenta gestorServiciosDeRenta
+    - TeleOperador teleOperador
+    +RegistrarNuevoServicio(Integer cliente, String evento, LocalDateTime inicioEvento, LocalDateTime finalEvento, LocalDateTime montaje, LocalDateTime desmontaje) void
+    +ObtenerTodosLosRegistros() ArrayList~RegistroServicioDeRenta~
+    +ObtenerPorID(int id) RegistroServicioDeRenta
+    +AgregarTarifaExtra(int registroId, double tarifa) void
+    +EliminarTarifaExtra(int registroId, double tarifa) void
+    +EliminarRegistroServicioDeRenta(int id) void
+    +ConfirmarRegistroEnCotizacion(int id) void
+    +FinalizarRegistroConfirmado(int id) void
+    +AgregarNuevoBienPrestado(int id, String folio) void
+    +EliminarBienPrestado(int id, String folio) void
+}
+
+class ReporteDeDañosService{
+    -GestorReportesDeDaños gestorReportesDeDaños
+    -GestorInventario gestorInventario
+    +ReporteDeDañosService(GestorReportesDeDaños gestorReportesDeDaños, GestorInventario gestorInventario)
+    +CrearNuevoReporteDeDaños(int id, String folioBienDañado, String descripcion, LocalDate fecha, String nombreEvento) void
+    +ObtenerPorId(int id) ReporteDeDaños
+    +ObtenerTodos() ArrayList~ReporteDeDaños~
+    +EliminarReporte(int id) void
+    +ActualizarReporte(int id, String folioBienDañado, String descripcion, LocalDate fecha, String nombreEvento) void
+}
+
+class UsuarioService{
+    -GestorUsuarios gestorUsuarios
+    +UsuarioService(GestorUsuarios gestorUsuarios)
+    +AgregarNuevoUsuario(String nombre, String contraseña, String rol) void
+    +EliminarUsuarioPorId(String nombre) void
+    +ActualizarUsuario(String nombre, String contraseña, String rol) void
+    +ObtenerTodos() ArrayList~Usuario~
+    +ObtenerPorNombre(String nombre) Usuario
+    +ValidarUsuario(String nombre, String contraseña) boolean
+    +ObtenerRolUsuario(String nombre) String    
+}
+
+ClienteService -- GestorClientes : Integra
+ClienteService -- TeleOperador : Integra
+BienDeAlquilerService -- GestorInventario : Integra
+RegistroServicioDeRentaService -- GestorServiciosDeRenta : Integra
+RegistroServicioDeRentaService -- Presupuestador : Integra
+ReporteDeDañosService -- GestorReportesDeDaños : Integra
+UsuarioService -- GestorUsuarios : Integra
+
+
+
+%% REPOSITORIO NUCLEO
+%%-------------------
+
+class BienDeAlquiler_Repository{
+    <<Interfaz>>
+    GuardarBienDeAlquiler(BienDeAlquiler bien) BienDeAlquiler
+    EliminarBienDeAlquiler(BienDeAlquiler bien) void
+    ActualizarBienDeAlquiler(BienDeAlquiler bien) BienDeAlquiler
+    ObtenerPorId(String folio) BienDeAlquiler
+    ObtenerTodos() ArrayList~BienDeAlquiler~
+    ExistePorId(String folio) boolean 
+}
+
+class Cliente_Repository{
+    <<Interfaz>>
+    GuardarCliente(Cliente cliente) Cliente
+    EliminarCliente(Cliente cliente) void
+    ActualizarCliente(Cliente cliente) Cliente
+    ObtenerPorId(int id) Cliente
+    ObtenerTodos() ArrayList~Cliente~
+    ExistePorId(int id) boolean 
+}
+
+class RegistroServicioDeRenta_Repository{
+    <<Interfaz>>
+    GuardarRegistroServicioDeRenta(RegistroServicioDeRenta registro) RegistroServicioDeRenta
+    EliminarRegistroServicioDeRenta(RegistroServicioDeRenta registro) void
+    ActualizarRegistroServicioDeRenta(RegistroServicioDeRenta registro) RegistroServicioDeRenta
+    ObtenerPorId(int id) RegistroServicioDeRenta
+    ObtenerTodos() ArrayList~RegistroServicioDeRenta~
+    ExistePorId(int id) boolean 
+}
+
+class ReporteDeDaños_Repository{
+    <<Interfaz>>
+    GuardarReporteDeDaños(ReporteDeDaños reporte) ReporteDeDaños
+    EliminarReporteDeDaños(ReporteDeDaños reporte) void
+    ActualizarReporteDeDaños(ReporteDeDaños reporte) ReporteDeDaños
+    ObtenerPorId(int id) ReporteDeDaños
+    ObtenerTodos() ArrayList~ReporteDeDaños~
+    ExistePorId(int id) boolean 
+}
+
+class Usuario_Repository{
+    <<Interfaz>>
+    GuardarUsuario(Usuario usuario) Usuario
+    EliminarUsuario(Usuario usuario) void
+    ActualizarUsuario(Usuario usuario) Usuario
+    ObtenerPorId(String nombre) Usuario
+    ObtenerTodos() ArrayList~Usuario~
+    ExistePorId(String nombre) boolean 
+}
+
+
+%% ADAPTADORES JPA_NUCLEO
+%% ----------------------
+
+class BienDeAlquiler_Adaptador {
+    -BienDeAlquiler_JPA_Repository bienDeAlquiler_JPA_Repository
+    +BienDeAlquiler_Adaptador(BienDeAlquiler_JPA_Repository bienDeAlquiler_JPA_Repository)
+    +GuardarBienDeAlquiler(BienDeAlquiler bien) void
+    +EliminarBienDeAlquiler(BienDeAlquiler bien) void
+    +ActualizarBienDeAlquiler(BienDeAlquiler bien) void
+    +ObtenerPorId(String id) BienDeAlquiler
+    +ObtenerTodos() ArrayList~BienDeAlquiler~
+    +ExistePorId(String folio) boolean
+    -ConvertirEntidadBienAObjeto(BienDeAlquilerEntidad entidad) BienDeAlquiler
+    -ConvertirObjetoBienAEntidad(BienDeAlquiler objeto) BienDeAlquilerEntidad
+}
+
+class Cliente_Adaptador {
+    -Cliente_JPA_Repository cliente_JPA_Repository
+    +Cliente_Adaptador(Cliente_JPA_Repository cliente_JPA_Repository)
+    +GuardarCliente(Cliente cliente) Cliente
+    +EliminarCliente(Cliente cliente) void
+    +ActualizarCliente(Cliente cliente) Cliente
+    +ObtenerPorId(int id) Cliente
+    +ObtenerTodos() ArrayList~Cliente~
+    +ExistePorId(int id) boolean
+    -ConvertirObjetoClienteAEntidad(Cliente cliente) ClienteEntidad
+    -ConvertirEntidadClienteAObjeto(ClienteEntidad entidad) Cliente
+}
+
+class RegistroServicioDeRenta_Adaptador {
+    -RegistroServicioDeRenta_JPA_Repository registroServicioDeRenta_JPA_Repository
+    -BienesPrestados_ServicioDeRenta_JPA_Repository bienesPrestados_ServicioDeRenta_JPA_Repository
+    -TarifasExtras_JPA_Repository tarifasExtras_JPA_Repository
+    -Cliente_JPA_Repository cliente_JPA_Repository
+    -BienDeAlquiler_JPA_Repository bienDeAlquiler_JPA_Repository
+    +RegistroServicioDeRenta_Adaptador(RegistroServicioDeRenta_JPA_Repository, BienesPrestados_ServicioDeRenta_JPA_Repository, TarifasExtras_JPA_Repository, Cliente_JPA_Repository, BienDeAlquiler_JPA_Repository)
+    +GuardarRegistroServicioDeRenta(RegistroServicioDeRenta registro) void
+    +EliminarRegistroServicioDeRenta(RegistroServicioDeRenta registro) void
+    +ActualizarRegistroServicioDeRenta(RegistroServicioDeRenta registro) void
+    +ObtenerPorId(int id) RegistroServicioDeRenta
+    +ObtenerTodos() ArrayList~RegistroServicioDeRenta~
+    +ExistePorId(int id) boolean
+    -ActualizarTarifasExtrasEntidad(RegistroServicioDeRenta registro) void
+    -ConvertirObjetoRegistroAEntidad(RegistroServicioDeRenta registro) RegistroServicioDeRentaEntidad
+    -ConvertirBienesPrestadosAEntidades(RegistroServicioDeRenta registro) ArrayList~BienesPrestados_ServicioDeRenta~
+    -ConvertirEntidadAObjeto(RegistroServicioDeRentaEntidad entidad) RegistroServicioDeRenta
+    -ObtenerBienesPrestados(RegistroServicioDeRentaEntidad registro) ArrayList~String~
+    -ObtenerTarifas(RegistroServicioDeRentaEntidad registro) Tarifas
+    -ObtenerHorarios(RegistroServicioDeRentaEntidad registro) Horarios
+    -ObtenerIdCliente(RegistroServicioDeRentaEntidad registro) int
+    -ActualizarBienesPrestadosEntidad(RegistroServicioDeRenta registro) void
+}
+
+class ReporteDeDaños_Adaptador {
+    -ReporteDeDaños_JPA_Repository reporteDeDaños_JPA_Repository
+    -BienDeAlquiler_JPA_Repository bienDeAlquiler_JPA_Repository
+    +ReporteDeDaños_Adaptador(ReporteDeDaños_JPA_Repository, BienDeAlquiler_JPA_Repository)
+    +GuardarReporteDeDaños(ReporteDeDaños reporte) void
+    +EliminarReporteDeDaños(ReporteDeDaños reporte) void
+    +ActualizarReporteDeDaños(ReporteDeDaños reporte) void
+    +ObtenerPorId(int id) ReporteDeDaños
+    +ObtenerTodos() ArrayList~ReporteDeDaños~
+    +ExistePorId(int id) boolean
+    -ConvertirObjetoReporteAEntidad(ReporteDeDaños reporte) ReporteDeDañosEntidad
+    -ConvertirEntidadReporteAObjeto(ReporteDeDañosEntidad entidad) ReporteDeDaños
+}
+
+class Usuario_Adaptador {
+    -Usuario_JPA_Repository usuario_JPA_Repository
+    +Usuario_Adaptador(Usuario_JPA_Repository usuario_JPA_Repository)
+    +GuardarUsuario(Usuario usuario) void
+    +EliminarUsuario(Usuario usuario) void
+    +ActualizarUsuario(Usuario usuario) void
+    +ObtenerPorId(String nombre) Usuario
+    +ObtenerTodos() ArrayList~Usuario~
+    +ExistePorId(String nombre) boolean
+    -ConvertirObjetoUsuarioAEntidad(Usuario objeto) UsuarioEntidad
+    -ConvertirEntidadUsuarioAObjeto(UsuarioEntidad entidad) Usuario
+}
+
+BienDeAlquiler_Adaptador --> BienDeAlquiler_JPA_Repository : Integra
+BienDeAlquiler_Adaptador ..|>  BienDeAlquiler_Repository : Implementa
+Cliente_Adaptador -->  Cliente_JPA_Repository : Integra
+Cliente_Adaptador ..|>  Cliente_Repository : Implementa
+RegistroServicioDeRenta_Adaptador -->  RegistroServicioDeRenta_JPA_Repository : Integra
+RegistroServicioDeRenta_Adaptador ..|>  RegistroServicioDeRenta_Repository : Implementa
+ReporteDeDaños_Adaptador -->  ReporteDeDaños_JPA_Repository : Integra
+ReporteDeDaños_Adaptador ..|>  ReporteDeDaños_Repository : Implementa
+Usuario_Adaptador -->  Usuario_JPA_Repository : Integra
+Usuario_Adaptador ..|>  Usuario_Repository : Implementa
