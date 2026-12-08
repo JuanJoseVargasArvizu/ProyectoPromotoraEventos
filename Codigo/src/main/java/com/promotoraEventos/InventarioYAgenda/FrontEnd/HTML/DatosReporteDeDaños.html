@@ -14,6 +14,14 @@
 <body>
     <div id="contenedorPagina">
         <h1 id="titulo"></h1>
+        ID: <span id="id"></span><br>
+        <br>
+        Fecha: <span id="fecha"></span><br>
+        <br>
+        Descripcion: <span id="descripcion"></span><br>
+        <br>
+        Nombre evento: <span id="nombreEvento"></span><br>
+        <br>
 
 
     </div>
@@ -28,6 +36,10 @@
             $.get("http://localhost:8081/reporteDeDaños/obtenerPorId",{id: idReporte})
             .done(function(reporte){
                 document.getElementById("titulo").textContent = reporte.folioBienDañado;
+                document.getElementById("id").textContent = reporte.id;
+                document.getElementById("fecha").textContent = reporte.fecha;
+                document.getElementById("descripcion").textContent = reporte.descripcion;
+                document.getElementById("nombreEvento").textContent = reporte.nombreEvento;
             })
 
         }

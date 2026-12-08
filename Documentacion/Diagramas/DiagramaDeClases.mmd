@@ -79,7 +79,7 @@ class Cliente{
     - double m_descuentoEnDecimales
 }
 
-GestorClientes -- Clientes
+GestorClientes -- Cliente
 GestorClientes -- Cliente_Repository : Integra
 
 %% INVENTARIO
@@ -369,13 +369,8 @@ class Usuario_Adaptador {
     -ConvertirEntidadUsuarioAObjeto(UsuarioEntidad entidad) Usuario
 }
 
-BienDeAlquiler_Adaptador --> BienDeAlquiler_JPA_Repository : Integra
 BienDeAlquiler_Adaptador ..|>  BienDeAlquiler_Repository : Implementa
-Cliente_Adaptador -->  Cliente_JPA_Repository : Integra
 Cliente_Adaptador ..|>  Cliente_Repository : Implementa
-RegistroServicioDeRenta_Adaptador -->  RegistroServicioDeRenta_JPA_Repository : Integra
 RegistroServicioDeRenta_Adaptador ..|>  RegistroServicioDeRenta_Repository : Implementa
-ReporteDeDaños_Adaptador -->  ReporteDeDaños_JPA_Repository : Integra
 ReporteDeDaños_Adaptador ..|>  ReporteDeDaños_Repository : Implementa
-Usuario_Adaptador -->  Usuario_JPA_Repository : Integra
 Usuario_Adaptador ..|>  Usuario_Repository : Implementa
